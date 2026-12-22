@@ -1,0 +1,21 @@
+{
+  "fullName": "Portal Windows and Doors",
+  "name": "Portal Windows and Doors",
+  "branding": {
+    "icon": "leaf",
+    "font": "Manrope",
+    "tagline": "Windows, doors and installation for homes in Rzeszów.",
+    "logoImage": "/logo.svg",
+    "favicon": "/favicon.ico",
+    "logoSuffix": "Logo"
+  },
+  "tagline": "Windows, doors and installation for homes in Rzeszów.",
+  "email": "kontakt@portaloknarzeszow.pl",
+  "phone": "+48 17 000 42 10",
+  "address": "ul. Stolarska 12",
+  "zipCode": "35-105",
+  "city": "Rzeszów",
+  "hours": "Monday to Friday 9:00 to 17:00, Saturday 9:00 to 13:00.",
+  "socials": {},
+  "nip": "8130004218"
+}

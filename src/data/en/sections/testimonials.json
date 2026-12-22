@@ -1,0 +1,29 @@
+{
+  "title": "What our customers say",
+  "rating": {
+    "score": "4.9",
+    "label": "Average rating from our customers"
+  },
+  "items": [
+    {
+      "quote": "The measurement was straightforward, and the showroom explained the differences between the window options clearly. Installation was well planned and the team left the rooms tidy.",
+      "author": "Anna",
+      "role": "Windows for a family home"
+    },
+    {
+      "quote": "We chose our entrance door and garage door in one place. Delivery arrived as agreed and fitting went smoothly.",
+      "author": "Michał",
+      "role": "Exterior door and garage door"
+    },
+    {
+      "quote": "One sash needed an adjustment after installation. The service team quickly found the cause and the window now closes properly.",
+      "author": "Katarzyna",
+      "role": "Window adjustment"
+    }
+  ],
+  "image": {
+    "src": "/images/demo/head-work.webp",
+    "alt": "Single-storey house at dusk with new windows and a front door",
+    "placeholder": "Client home after the windows and doors were replaced"
+  }
+}

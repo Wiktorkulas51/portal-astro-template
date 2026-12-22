@@ -1,0 +1,40 @@
+{
+  "seo": {
+    "title": "Window installation and service | Portal Windows and Doors",
+    "description": "Layered window installation, service and adjustment in Rzeszów. We plan site preparation, floor protection, access and the schedule before work starts."
+  },
+  "label": "Installation and service",
+  "heroImage": {
+    "alt": "Two fitters placing a new window in a protected living room",
+    "src": "/images/demo/head-installation.webp"
+  },
+  "tagline": "Services, installation and service",
+  "title": "Careful installation and practical aftercare",
+  "lead": "We install windows using an agreed system and can service or adjust window and door hardware. Before work begins, we plan site preparation, floor protection, access and the schedule.",
+  "sections": [
+    {
+      "heading": "What is layered (warm) installation?",
+      "body": "The gap between frame and wall is sealed in three layers: a vapour-tight tape or membrane inside, polyurethane foam in the middle and a vapour-permeable tape outside. Moisture from the room cannot reach the foam, and whatever gets in can dry out, so the joint keeps its insulation for years."
+    },
+    {
+      "heading": "Installation in the insulation layer",
+      "body": "In new homes with thick external insulation, the window can be moved forward into the insulation on steel brackets or a pre-wall system. This removes the cold edge around the frame. We decide on it at the measurement, together with the sill and the shutter box."
+    },
+    {
+      "heading": "How do we prepare the home?",
+      "body": "Before a replacement we cover floors and furniture with sheeting, take out the old windows from the room side one at a time and remove them from the site. A typical house of ten to twelve windows takes one to two days. Plastering and painting of reveals is agreed separately."
+    },
+    {
+      "heading": "Service and adjustment",
+      "body": "Hardware should be checked and greased once a year. A technician adjusts sashes that drop or rub, replaces worn seals and handles, and checks the drainage slots. We service windows we installed and those fitted by others."
+    },
+    {
+      "heading": "Warranty on installation",
+      "body": "The installation warranty is written into the order next to the manufacturer's product warranty. If a sash or seal needs attention in that time, we come back free of charge and record what was done in the service log."
+    }
+  ],
+  "cta": {
+    "label": "Ask about measurement",
+    "href": "/contact/"
+  }
+}

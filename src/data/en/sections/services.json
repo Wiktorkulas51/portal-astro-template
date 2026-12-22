@@ -1,0 +1,98 @@
+{
+  "title": "Windows, doors and installation",
+  "description": "Choose products for a new build or home update. We can compare specifications and arrange a free measurement.",
+  "link": {
+    "label": "All services",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "PVC windows",
+      "short": "PVC",
+      "description": "PVC profiles, glazing units and hardware are selected for the project, dimensions and intended use.",
+      "href": "/services/windows/",
+      "image": {
+        "alt": "PVC window in a home",
+        "placeholder": "PVC window in a home",
+        "src": "/images/demo/windows-pvc.webp"
+      }
+    },
+    {
+      "title": "Aluminium windows",
+      "short": "Aluminium",
+      "description": "Aluminium can suit larger glazing and slimmer frames. Compare the Uw value for the exact window configuration.",
+      "href": "/services/windows/",
+      "image": {
+        "alt": "Large aluminium window in a home",
+        "placeholder": "Large aluminium window in a home",
+        "src": "/images/demo/windows-aluminium.webp"
+      }
+    },
+    {
+      "title": "Exterior doors",
+      "short": "Exterior doors",
+      "description": "Selection considers the opening, swing direction, threshold, lock and how the entrance works with the facade.",
+      "href": "/services/doors-and-garage-doors/",
+      "image": {
+        "alt": "Exterior door on a finished family home",
+        "placeholder": "Exterior door in a home",
+        "src": "/images/demo/doors-exterior.webp"
+      }
+    },
+    {
+      "title": "Interior doors",
+      "short": "Interior doors",
+      "description": "Check dimensions, swing, frame and finish to choose doors that work with each room.",
+      "href": "/services/doors-and-garage-doors/",
+      "image": {
+        "alt": "Interior door in a home",
+        "placeholder": "Interior door in a home",
+        "src": "/images/demo/doors-interior.webp"
+      }
+    },
+    {
+      "title": "Garage doors",
+      "short": "Garage doors",
+      "description": "The opening, clear space inside the garage, drive and controls all affect the suitable door type.",
+      "href": "/services/doors-and-garage-doors/",
+      "image": {
+        "alt": "Garage door in a home",
+        "placeholder": "Garage door in a home",
+        "src": "/images/demo/garage-door.webp"
+      }
+    },
+    {
+      "title": "Shutters and insect screens",
+      "short": "Shutters and screens",
+      "description": "Choose shutters and insect screens to match window dimensions and the planned installation method.",
+      "href": "/services/doors-and-garage-doors/",
+      "image": {
+        "alt": "Shutters and insect screens on the windows of a home",
+        "placeholder": "Shutters and insect screens on a home",
+        "src": "/images/demo/shutters-screens.webp"
+      }
+    },
+    {
+      "title": "Layered installation",
+      "short": "Installation",
+      "description": "Agree on opening preparation, sealing layers and the connection to the wall for the selected system.",
+      "href": "/services/installation-and-service/",
+      "image": {
+        "alt": "Layered window installation in a home",
+        "placeholder": "Layered window installation in a home",
+        "src": "/images/demo/layered-installation.webp"
+      }
+    },
+    {
+      "title": "Service and adjustment",
+      "short": "Service",
+      "description": "An adjustment can address hardware alignment. If a part is damaged or worn, a technician can assess whether repair or replacement is needed.",
+      "href": "/services/installation-and-service/",
+      "image": {
+        "alt": "Window hardware adjustment in a home",
+        "placeholder": "Window hardware adjustment in a home",
+        "src": "/images/demo/service-adjustment.webp"
+      }
+    }
+  ]
+}

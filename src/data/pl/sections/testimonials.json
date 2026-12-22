@@ -1,0 +1,29 @@
+{
+  "title": "Opinie naszych klientów",
+  "rating": {
+    "score": "4,9",
+    "label": "Średnia ocena od naszych klientów"
+  },
+  "items": [
+    {
+      "quote": "Pomiar przebiegł sprawnie, a w salonie dokładnie wyjaśniono nam różnice między oknami. Montaż był dobrze zaplanowany i ekipa zostawiła po sobie porządek.",
+      "author": "Anna",
+      "role": "Okna do domu jednorodzinnego"
+    },
+    {
+      "quote": "W jednym miejscu dobraliśmy drzwi wejściowe i bramę garażową. Dostawa dotarła zgodnie z ustaleniami, a montaż przebiegł bez problemów.",
+      "author": "Michał",
+      "role": "Drzwi i brama garażowa"
+    },
+    {
+      "quote": "Po montażu jedno skrzydło wymagało regulacji. Serwis szybko znalazł przyczynę i okno znów domyka się prawidłowo.",
+      "author": "Katarzyna",
+      "role": "Regulacja okna"
+    }
+  ],
+  "image": {
+    "src": "/images/demo/head-work.webp",
+    "alt": "Parterowy dom wieczorem z nowymi oknami i drzwiami wejściowymi",
+    "placeholder": "Dom klienta po wymianie stolarki"
+  }
+}

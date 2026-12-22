@@ -1,0 +1,98 @@
+{
+  "title": "Okna, drzwi i montaż",
+  "description": "Wybierz produkty do budowy lub modernizacji domu. Pomożemy porównać parametry i zaplanować bezpłatny pomiar.",
+  "link": {
+    "label": "Wszystkie usługi",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Okna PCV",
+      "short": "PCV",
+      "description": "Profile PCV, pakiety szyb i okucia dobieramy do projektu, wymiarów oraz oczekiwanego sposobu użytkowania.",
+      "href": "/services/windows/",
+      "image": {
+        "alt": "Okno PCV w domu",
+        "placeholder": "Okno PCV w domu",
+        "src": "/images/demo/windows-pvc.webp"
+      }
+    },
+    {
+      "title": "Okna aluminiowe",
+      "short": "Aluminium",
+      "description": "Aluminium sprawdza się przy dużych przeszkleniach i smuklejszych ramach. Porównaj Uw dla konkretnej konfiguracji okna.",
+      "href": "/services/windows/",
+      "image": {
+        "alt": "Okno aluminiowe z dużym przeszkleniem",
+        "placeholder": "Okno aluminiowe z dużym przeszkleniem",
+        "src": "/images/demo/windows-aluminium.webp"
+      }
+    },
+    {
+      "title": "Drzwi zewnętrzne",
+      "short": "Drzwi zewnętrzne",
+      "description": "Dobór drzwi wejściowych uwzględnia wymiary otworu, kierunek otwierania, próg, zamek i wygląd elewacji.",
+      "href": "/services/doors-and-garage-doors/",
+      "image": {
+        "alt": "Drzwi zewnętrzne w domu",
+        "placeholder": "Drzwi zewnętrzne w domu",
+        "src": "/images/demo/doors-exterior.webp"
+      }
+    },
+    {
+      "title": "Drzwi wewnętrzne",
+      "short": "Drzwi wewnętrzne",
+      "description": "Sprawdź wymiary, sposób otwierania, ościeżnicę i wykończenie, aby dopasować drzwi do pomieszczeń.",
+      "href": "/services/doors-and-garage-doors/",
+      "image": {
+        "alt": "Drzwi wewnętrzne w domu",
+        "placeholder": "Drzwi wewnętrzne w domu",
+        "src": "/images/demo/doors-interior.webp"
+      }
+    },
+    {
+      "title": "Bramy garażowe",
+      "short": "Bramy",
+      "description": "Dobór bramy zależy od otworu, przestrzeni w garażu, napędu i sposobu obsługi.",
+      "href": "/services/doors-and-garage-doors/",
+      "image": {
+        "alt": "Brama garażowa w domu",
+        "placeholder": "Brama garażowa w domu",
+        "src": "/images/demo/garage-door.webp"
+      }
+    },
+    {
+      "title": "Rolety i moskitiery",
+      "short": "Rolety i moskitiery",
+      "description": "Dobierz osłony i moskitiery do wymiarów okien oraz sposobu montażu.",
+      "href": "/services/doors-and-garage-doors/",
+      "image": {
+        "alt": "Rolety i moskitiery przy oknie",
+        "placeholder": "Rolety i moskitiery przy oknie",
+        "src": "/images/demo/shutters-screens.webp"
+      }
+    },
+    {
+      "title": "Montaż warstwowy",
+      "short": "Montaż",
+      "description": "Ustal zakres przygotowania otworu, warstw uszczelnienia i połączenia z murem dla wybranego systemu.",
+      "href": "/services/installation-and-service/",
+      "image": {
+        "alt": "Montaż warstwowy okna",
+        "placeholder": "Montaż warstwowy okna",
+        "src": "/images/demo/layered-installation.webp"
+      }
+    },
+    {
+      "title": "Serwis i regulacja",
+      "short": "Serwis",
+      "description": "Regulacja może rozwiązać problem ustawienia okuć. Przy uszkodzeniu lub zużyciu elementów serwisant oceni, czy potrzebna jest naprawa lub wymiana.",
+      "href": "/services/installation-and-service/",
+      "image": {
+        "alt": "Regulacja okna",
+        "placeholder": "Regulacja okna",
+        "src": "/images/demo/service-adjustment.webp"
+      }
+    }
+  ]
+}

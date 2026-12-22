@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Our Rzeszów showroom and team | Portal Windows and Doors",
+    "description": "Meet the team behind Portal Windows and Doors in Rzeszów and learn how our showroom helps homeowners choose windows and doors, with a free measurement."
+  },
+  "label": "About",
+  "heroImage": {
+    "alt": "A team member measuring a window at a home",
+    "note": "Advice and measurement at your home",
+    "src": "/images/demo/team-measurement.webp"
+  },
+  "tagline": "About us",
+  "title": "A local team for your home project",
+  "lead": "We help homeowners in Rzeszów choose windows, doors and installation to suit their plans, building and budget.",
+  "sections": [
+    {
+      "heading": "Visit our showroom",
+      "body": "Around forty windows and doors stand at full size on ul. Stolarska: PVC and aluminium profiles in several colours, entrance doors, a sectional garage door and shutters. You can open every sash, hold swatches in daylight and leave with a list of questions for the measurement."
+    },
+    {
+      "heading": "Working in Rzeszów and nearby",
+      "body": "Our fitting teams work in Rzeszów and within about 50 km, from Łańcut and Strzyżów to Kolbuszowa. Measurements are free in this area; for projects further away we agree the travel cost before the visit."
+    },
+    {
+      "heading": "Clear arrangements",
+      "body": "Each quote lists products with sizes, the Uw value for every window, the installation method, delivery date and warranty. One adviser stays with you from the first visit to the acceptance report after installation."
+    }
+  ],
+  "cta": {
+    "label": "Ask about measurement",
+    "href": "/contact/"
+  }
+}

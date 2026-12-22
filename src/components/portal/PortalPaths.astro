@@ -1,0 +1,144 @@
+---
+// [home 2] Nowy dom czy wymiana: jedna rama z dwoma skrzydłami, każde skrzydło to inna droga.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { noOrphans } from '@/utils/typography';
+import PortalIcon from './PortalIcon.astro';
+
+const locale = getLocale(Astro);
+const { paths } = getContent(locale);
+---
+
+<section class="portal-section p-paths" aria-labelledby="paths-title">
+  <div class="portal-wrap">
+    <div class="p-paths__head">
+      <h2 id="paths-title" class="portal-h2">{noOrphans(paths.title)}</h2>
+      <p class="portal-lead">{noOrphans(paths.description)}</p>
+    </div>
+
+    <div class="p-paths__window">
+      {paths.items.map((item) => (
+        <article class="p-paths__sash">
+          <div class="p-paths__photo">
+            <img src={item.image.src} alt={item.image.alt} loading="lazy" decoding="async" />
+          </div>
+          <div class="p-paths__body">
+            <h3 class="portal-h3">{noOrphans(item.title)}</h3>
+            <p class="p-paths__text">{noOrphans(item.description)}</p>
+            <ul class="p-paths__points">
+              {item.points.map((point) => <li>{point}</li>)}
+            </ul>
+            <a class="portal-link" href={item.cta.href}>{item.cta.label}<PortalIcon name="arrow" /></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .p-paths__head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .p-paths__head .portal-h2 {
+    color: var(--portal-navy);
+    max-width: 16ch;
+  }
+
+  /* Rama okna dwuskrzydłowego: granatowe tło prześwituje jako ościeżnica i słupek. */
+  .p-paths__window {
+    display: grid;
+    gap: var(--portal-frame);
+    padding: var(--portal-frame);
+    border-radius: calc(var(--portal-radius-frame) + 0.25rem);
+    background: var(--portal-navy);
+  }
+
+  .p-paths__sash {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    border-radius: calc(var(--portal-radius-frame) * 0.6);
+    background: var(--portal-surface);
+    overflow: hidden;
+  }
+
+  .p-paths__photo {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--portal-daylight-deep);
+  }
+
+  .p-paths__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 900ms var(--portal-ease);
+  }
+
+  .p-paths__sash:hover .p-paths__photo img {
+    transform: scale(1.04);
+  }
+
+  .p-paths__body {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.875rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .p-paths__body .portal-h3 {
+    color: var(--portal-navy);
+    font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+  }
+
+  .p-paths__text {
+    margin: 0;
+    max-width: 36rem;
+    color: var(--portal-muted);
+  }
+
+  .p-paths__points {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.25rem 0 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Znacznik punktu to mała szyba z podziałem, z tego samego rysunku co rama. */
+  .p-paths__points li {
+    position: relative;
+    padding-left: 1.75rem;
+    font-weight: 600;
+  }
+
+  .p-paths__points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.3em;
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid var(--portal-navy);
+    border-radius: 0.1875rem;
+    background: linear-gradient(90deg, transparent 0 55%, var(--portal-navy) 55% calc(55% + 2px), transparent calc(55% + 2px));
+  }
+
+  @media (min-width: 48rem) {
+    .p-paths__window {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .p-paths__head {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      gap: 3rem;
+    }
+  }
+</style>

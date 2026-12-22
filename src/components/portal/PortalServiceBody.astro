@@ -1,0 +1,262 @@
+---
+// Treść strony usługi: po lewej przyklejony ościeżnik z trzema obszarami oferty i kontaktem
+// do salonu, po prawej produkty tej grupy i pytania do rozmowy z doradcą.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import PortalIcon from './PortalIcon.astro';
+
+interface Props {
+  here: string;
+  sections: { heading: string; body: string; image?: { src: string; alt: string } }[];
+}
+
+const { here, sections } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { header, services, company } = getContent(locale);
+const areas = header.items.find((item) => item.children?.length)?.children ?? [];
+const products = services.items.filter((item) => item.href === here);
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+---
+
+<section class="portal-section p-svc">
+  <div class="portal-wrap p-svc__grid">
+    <aside class="p-svc__side">
+      <nav aria-label={t('serviceSidebar.navLabel')}>
+        <p class="portal-rail">{t('serviceSidebar.title')}</p>
+        <ul class="p-svc__areas">
+          {areas.map((area) => (
+            <li>
+              <a href={area.href} class:list={[area.href === here && 'is-active']} aria-current={area.href === here ? 'page' : undefined}>
+                <span>{area.label}</span>
+                <PortalIcon name="arrow" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="p-svc__help">
+        <p class="p-svc__help-title">{t('serviceSidebar.contactTitle')}</p>
+        <p>{t('serviceSidebar.contactText')}</p>
+        <a class="p-svc__phone" href={phoneHref}><PortalIcon name="phone" />{company.phone}</a>
+        <a class="p-svc__phone" href={`mailto:${company.email}`}><PortalIcon name="mail" />{company.email}</a>
+      </div>
+    </aside>
+
+    <div class="p-svc__main">
+      {products.length > 0 && (
+        <ul class:list={['p-svc__products', `p-svc__products--${Math.min(products.length, 4)}`]}>
+          {products.map((item) => (
+            <li>
+              {item.image?.src && (
+                <div class="p-svc__photo"><img src={item.image.src} alt={item.image.alt} loading="lazy" decoding="async" /></div>
+              )}
+              <h2 class="portal-h3">{item.title}</h2>
+              <p>{noOrphans(item.description)}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div class="p-svc__qa">
+        {sections.map((section) => (
+          <article class="p-svc__q">
+            <h2 class="portal-h3">{noOrphans(section.heading)}</h2>
+            <p>{noOrphans(section.body)}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .p-svc {
+    padding-top: 0;
+  }
+
+  .p-svc__grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  /* Na telefonie najpierw produkty i pytania, menu obszarów i kontakt pod nimi. */
+  .p-svc__side {
+    order: 2;
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+  }
+
+  .p-svc__areas {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .p-svc__areas a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--portal-radius-btn);
+    color: var(--portal-ink);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 260ms var(--portal-ease),
+      color 260ms var(--portal-ease);
+  }
+
+  .p-svc__areas a :global(.portal-icon) {
+    width: 1rem;
+    height: 1rem;
+    color: var(--portal-line-strong);
+    transition: transform 320ms var(--portal-ease), color 260ms var(--portal-ease);
+  }
+
+  .p-svc__areas a:hover {
+    background: var(--portal-surface);
+    color: var(--portal-navy);
+  }
+
+  .p-svc__areas a:hover :global(.portal-icon) {
+    color: var(--portal-navy);
+    transform: translateX(0.25rem);
+  }
+
+  .p-svc__areas a.is-active {
+    background: var(--portal-navy);
+    color: var(--portal-on-navy);
+  }
+
+  .p-svc__areas a.is-active :global(.portal-icon) {
+    color: var(--portal-on-navy);
+  }
+
+  .p-svc__help {
+    display: grid;
+    justify-items: start;
+    gap: 0.625rem;
+    padding: 1.5rem;
+    border-radius: var(--portal-radius-frame);
+    background: var(--portal-surface);
+  }
+
+  .p-svc__help p {
+    margin: 0;
+    color: var(--portal-muted);
+  }
+
+  .p-svc__help .p-svc__help-title {
+    font: 700 1.125rem/1.25 var(--portal-font-display);
+    color: var(--portal-navy);
+  }
+
+  .p-svc__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--portal-navy);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .p-svc__phone:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .p-svc__main {
+    display: grid;
+    gap: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .p-svc__products {
+    display: grid;
+    gap: 2rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .p-svc__products li {
+    display: grid;
+    gap: 0.625rem;
+    align-content: start;
+  }
+
+  .p-svc__products .portal-h3 {
+    color: var(--portal-navy);
+    margin-top: 0.5rem;
+  }
+
+  .p-svc__products p {
+    margin: 0;
+    color: var(--portal-muted);
+  }
+
+  .p-svc__photo {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--portal-radius-photo);
+    overflow: hidden;
+    background: var(--portal-daylight-deep);
+  }
+
+  .p-svc__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Pytania na szynach ramy: nagłówek pytania i odpowiedź obok siebie na szerokim ekranie. */
+  .p-svc__qa {
+    border-top: 3px solid var(--portal-navy);
+  }
+
+  .p-svc__q {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--portal-line);
+  }
+
+  .p-svc__q .portal-h3 {
+    color: var(--portal-navy);
+  }
+
+  .p-svc__q p {
+    margin: 0;
+    max-width: 40rem;
+    color: var(--portal-muted);
+  }
+
+  @media (min-width: 40rem) {
+    .p-svc__products--2,
+    .p-svc__products--4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .p-svc__grid {
+      grid-template-columns: minmax(0, 3.5fr) minmax(0, 8.5fr);
+      gap: 4rem;
+      align-items: start;
+    }
+    .p-svc__side {
+      order: 0;
+      position: sticky;
+      top: 2rem;
+    }
+    .p-svc__q {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 2.5rem;
+    }
+  }
+</style>

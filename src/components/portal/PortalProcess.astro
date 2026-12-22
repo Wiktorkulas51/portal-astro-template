@@ -1,0 +1,159 @@
+---
+// [home 5] Zamówienie i montaż: jedyne białe pasmo strony. Zdjęcie montażu w ramie, obok ścieżka
+// kart połączonych łącznikami. Zamiast numerów każda karta ma miniaturę okna w kolejnym stanie
+// (otwór w ścianie, rama ze skrzydłem, osadzone okno), więc kolejność widać bez cyfr.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import PortalIcon from './PortalIcon.astro';
+
+interface Props {
+  cta?: { label: string; href: string };
+  showImage?: boolean;
+}
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { processSteps, cta: ctaSection } = getContent(locale);
+const { cta = ctaSection.cta, showImage = true } = Astro.props;
+const image = showImage ? processSteps.image : undefined;
+const lastIndex = processSteps.steps.length - 1;
+const stageOf = (index: number) => (index === 0 ? 'opening' : index === lastIndex ? 'done' : 'frame');
+---
+
+<section class="portal-section p-proc bg-(--portal-surface)" aria-labelledby="process-title">
+  <div class="portal-wrap">
+    {image?.src && <h2 id="process-title" class="portal-h2 p-proc__title mb-[clamp(2rem,4vw,3.5rem)] max-w-[22ch] text-(--portal-navy)">{noOrphans(processSteps.title)}</h2>}
+
+    <div class:list={['p-proc__layout grid gap-[clamp(2.5rem,5vw,4rem)] min-[64rem]:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] min-[64rem]:items-stretch min-[64rem]:gap-[clamp(3rem,6vw,5.5rem)]']}>
+      {/* Why: without the photo the heading takes its column, so the steps do not leave an empty right side. */}
+      {!image?.src && (
+        <div class="grid content-start justify-items-start gap-7">
+          <h2 id="process-title" class="portal-h2 p-proc__title text-(--portal-navy)">{noOrphans(processSteps.title)}</h2>
+          <p class="portal-lead">{noOrphans(processSteps.description)}</p>
+          {cta && <a class="portal-btn" href={cta.href}><span>{cta.label}</span><PortalIcon name="arrow" /></a>}
+        </div>
+      )}
+      {image?.src && (
+        <div class="p-proc__scene relative isolate m-0 mr-3 mb-3">
+          <span class="p-proc__outline absolute -z-[1] inset-[0.75rem_-0.75rem_-0.75rem_0.75rem] rounded-[calc(var(--portal-radius-frame)_+_0.25rem)] border-2 border-solid [border-color:var(--portal-line-strong)]" aria-hidden="true"></span>
+          <div class="portal-frame p-proc__photo aspect-[4/3] min-[64rem]:aspect-auto min-[64rem]:h-full min-[64rem]:min-h-[28rem]">
+            <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+          </div>
+        </div>
+      )}
+
+      <div class="p-proc__path grid content-start justify-items-start gap-7">
+        {image?.src && <p class="portal-lead">{noOrphans(processSteps.description)}</p>}
+        <ol class="p-proc__steps m-0 grid w-full list-none gap-[var(--p-proc-link)] p-0">
+          {processSteps.steps.map((step, index) => (
+            <li class:list={['p-proc__step relative grid grid-cols-[2.75rem_minmax(0,1fr)] items-start gap-5 rounded-[var(--portal-radius-frame)] bg-(--portal-daylight) p-[var(--p-proc-pad)]', `p-proc__step--${stageOf(index)}`]}>
+              <svg class="p-proc__glyph h-auto w-11 overflow-visible" viewBox="0 0 40 48" aria-hidden="true">
+                {stageOf(index) === 'opening' && (
+                  <>
+                    <rect class="p-proc__glyph-gap" x="5" y="4" width="30" height="36" rx="2" />
+                    <path class="p-proc__glyph-sill" d="M2 44h36" />
+                  </>
+                )}
+                {stageOf(index) === 'frame' && (
+                  <>
+                    <rect class="p-proc__glyph-line" x="5" y="4" width="30" height="36" rx="2" />
+                    <path class="p-proc__glyph-line" d="M22 4v36" />
+                    <path class="p-proc__glyph-sill" d="M2 44h36" />
+                  </>
+                )}
+                {stageOf(index) === 'done' && (
+                  <>
+                    <rect class="p-proc__glyph-frame" x="5" y="4" width="30" height="36" rx="2" />
+                    <rect class="p-proc__glyph-glass" x="9" y="8" width="10" height="28" rx="1" />
+                    <rect class="p-proc__glyph-glass" x="23" y="8" width="8" height="28" rx="1" />
+                    <path class="p-proc__glyph-oak" d="M2 44h36" />
+                  </>
+                )}
+              </svg>
+              <div class="p-proc__text grid gap-2">
+                <h3 class="portal-h3 text-(--portal-navy)"><span class="portal-sr">{t('portal.step')} {index + 1}: </span>{noOrphans(step.title)}</h3>
+                <p class="m-0 max-w-[34rem] text-(--portal-muted)">{noOrphans(step.description)}</p>
+                {step.duration && (
+                  <p class="p-proc__duration m-0 mt-1 inline-flex w-fit items-center gap-2 rounded-[var(--portal-radius-btn)] border border-solid px-3 py-1.5 text-[0.9375rem] font-semibold text-(--portal-navy) [border-color:var(--portal-line-strong)]">
+                    <PortalIcon name="clock" />
+                    <span>{step.duration}</span>
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+        {image?.src && cta && <a class="portal-btn" href={cta.href}><span>{cta.label}</span><PortalIcon name="arrow" /></a>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Zmienne kroków zostają w CSS: używa ich przerwa, odstęp karty i łącznik ::before. */
+  .p-proc {
+    --p-proc-link: 1.25rem;
+    --p-proc-pad: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  /* Łącznik wypełnia dokładnie odstęp między kartami pod osią miniatury i nie wchodzi na karty. */
+  .p-proc__step + .p-proc__step::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--p-proc-pad) + 1.375rem - 1.5px);
+    bottom: 100%;
+    width: 3px;
+    height: var(--p-proc-link);
+    background: var(--portal-navy);
+  }
+
+  .p-proc__glyph-gap {
+    fill: none;
+    stroke: var(--portal-line-strong);
+    stroke-width: 2;
+    stroke-dasharray: 3.5 3;
+  }
+
+  .p-proc__glyph-line {
+    fill: none;
+    stroke: var(--portal-navy);
+    stroke-width: 2.5;
+  }
+
+  .p-proc__glyph-sill,
+  .p-proc__glyph-oak {
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .p-proc__glyph-sill {
+    stroke: var(--portal-line-strong);
+  }
+
+  .p-proc__glyph-oak {
+    stroke: var(--portal-oak);
+  }
+
+  /* Ostatni krok to osadzone okno: granatowa karta domyka ścieżkę. */
+  .p-proc__step--done {
+    background: var(--portal-navy);
+  }
+
+  .p-proc__step--done .portal-h3 {
+    color: var(--portal-on-navy);
+  }
+
+  .p-proc__step--done p {
+    color: var(--portal-on-navy-muted);
+  }
+
+  .p-proc__glyph-frame {
+    fill: var(--portal-on-navy);
+  }
+
+  .p-proc__glyph-glass {
+    fill: var(--portal-navy-soft);
+  }
+</style>

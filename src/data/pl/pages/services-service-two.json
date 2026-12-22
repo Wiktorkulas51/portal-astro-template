@@ -1,0 +1,40 @@
+{
+  "seo": {
+    "title": "Drzwi i bramy",
+    "description": "Drzwi zewnętrzne i wewnętrzne, bramy oraz dodatki w Rzeszowie"
+  },
+  "label": "Drzwi i bramy",
+  "heroImage": {
+    "alt": "Granatowe drzwi wejściowe z doświetlem i dębowe drzwi wewnętrzne w przedpokoju",
+    "src": "/images/demo/head-doors.webp"
+  },
+  "tagline": "Usługi, drzwi i bramy",
+  "title": "Drzwi i bramy zaplanowane z myślą o domu",
+  "lead": "Wybierz drzwi zewnętrzne lub wewnętrzne, bramę garażową, rolety albo moskitiery. Pokaż projekt lub podaj wymiary, a pomożemy dopasować produkty do domu.",
+  "sections": [
+    {
+      "heading": "Drzwi zewnętrzne",
+      "body": "Drzwi wejściowe dobieramy do otworu, progu i elewacji. Zwróć uwagę na współczynnik Ud nie wyższy niż 1,3, wymagany w nowych domach, zamek wielopunktowy i klasę antywłamaniową RC2. Niski próg, około 20 mm, ułatwia wejście z wózkiem."
+    },
+    {
+      "heading": "Drzwi wewnętrzne",
+      "body": "Standardowe szerokości skrzydła to 60, 70, 80 i 90 cm. Drzwi do łazienki i kuchni muszą mieć wentylację, podcięcie albo tuleje, żeby powietrze docierało do kratki wywiewnej. Przed zamówieniem ościeżnic sprawdzamy kierunek otwierania względem włączników i mebli."
+    },
+    {
+      "heading": "Bramy garażowe",
+      "body": "Do garażu przy domu najczęściej wybiera się bramę segmentową. Standardowe prowadzenie wymaga około 20 cm nadproża i miejsca po bokach; przy niskim stropie stosuje się prowadzenie niskie. Można dodać napęd z pilotem i furtkę w bramie."
+    },
+    {
+      "heading": "Rolety i moskitiery",
+      "body": "W nowym domu rolety można wbudować w nadproże, przy wymianie montuje się je na elewacji. Moskitiery są ramkowe, drzwiowe albo rolowane, dobrane do sposobu otwierania okna."
+    },
+    {
+      "heading": "Dostawa, montaż i gwarancja",
+      "body": "Drzwi dostarczamy zwykle w cztery do sześciu tygodni, bramy w trzy do pięciu. Zamówienie opisuje specyfikację, zakres montażu i gwarancję wybranego producenta, obok dwóch lat rękojmi."
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o pomiar",
+    "href": "/contact/"
+  }
+}

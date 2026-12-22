@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "O Portal Okna i Drzwi",
+    "description": "Poznaj zespół i dowiedz się, jak pomagamy dobrać okna i drzwi w Rzeszowie."
+  },
+  "label": "O nas",
+  "heroImage": {
+    "alt": "Pracownik mierzy okno w domu klienta",
+    "note": "Doradztwo i pomiar w domu",
+    "src": "/images/demo/team-measurement.webp"
+  },
+  "tagline": "O nas",
+  "title": "Lokalny zespół do Twojego projektu",
+  "lead": "Pomagamy mieszkańcom Rzeszowa dobrać okna, drzwi i montaż do planu domu, warunków budynku oraz budżetu.",
+  "sections": [
+    {
+      "heading": "Odwiedź nasz salon",
+      "body": "Przy ul. Stolarskiej stoi około czterdziestu okien i drzwi w pełnym wymiarze: profile PCV i aluminiowe w kilku kolorach, drzwi wejściowe, brama segmentowa i rolety. Otworzysz każde skrzydło, obejrzysz próbki w dziennym świetle i wyjdziesz z listą pytań na pomiar."
+    },
+    {
+      "heading": "Działamy w Rzeszowie i okolicy",
+      "body": "Nasze ekipy montażowe pracują w Rzeszowie i w promieniu około 50 km, od Łańcuta i Strzyżowa po Kolbuszową. W tym obszarze pomiar jest bezpłatny; przy dalszych inwestycjach koszt dojazdu ustalamy przed wizytą."
+    },
+    {
+      "heading": "Jasne ustalenia",
+      "body": "Każda wycena zawiera produkty z wymiarami, Uw dla każdego okna, sposób montażu, termin dostawy i gwarancję. Jeden doradca prowadzi Cię od pierwszej wizyty do protokołu odbioru po montażu."
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o pomiar",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "about": "We help you choose windows, doors and practical solutions for your home. Visit our showroom in Rzeszów.",
+  "contactTitle": "Contact",
+  "copyrightText": "All rights reserved.",
+  "attribution": {
+    "label": "Built by WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Created by",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Quick links and documents",
+    "legalDocs": "Legal documents"
+  },
+  "columns": [
+    {
+      "title": "Services",
+      "links": [
+        {
+          "label": "Windows",
+          "href": "/services/windows/"
+        },
+        {
+          "label": "Doors and garage doors",
+          "href": "/services/doors-and-garage-doors/"
+        },
+        {
+          "label": "Installation and service",
+          "href": "/services/installation-and-service/"
+        }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Projects",
+          "href": "/projects/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy-policy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "legal": [
+    {
+      "label": "Privacy Policy",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Terms of Service",
+      "href": "/terms/"
+    },
+    {
+      "label": "Cookies",
+      "href": "/cookies/"
+    }
+  ],
+  "newsletter": {
+    "title": "Contact",
+    "description": "Call or email us. We do not publish a newsletter.",
+    "placeholder": "kontakt@portaloknarzeszow.pl",
+    "consent": "Messages are not saved by this form."
+  },
+  "promo": {
+    "tagline": "Windows, doors and installation",
+    "title": "Building or updating your home?",
+    "description": "Arrange a free measurement and discuss the right joinery for your home.",
+    "ctaLabel": "Ask about measurement",
+    "ctaHref": "/contact/",
+    "imageSrc": "/images/demo/garage-door.webp",
+    "imageAlt": "Garage door at a home"
+  }
+}

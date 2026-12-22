@@ -1,0 +1,40 @@
+{
+  "seo": {
+    "title": "Montaż i serwis",
+    "description": "Montaż warstwowy okien, serwis i regulacja w Rzeszowie"
+  },
+  "label": "Montaż i serwis",
+  "heroImage": {
+    "alt": "Dwóch monterów osadza nowe okno w zabezpieczonym salonie",
+    "src": "/images/demo/head-installation.webp"
+  },
+  "tagline": "Usługi, montaż i serwis",
+  "title": "Dokładny montaż i praktyczny serwis",
+  "lead": "Montujemy okna według uzgodnionego systemu, a także serwisujemy i regulujemy okucia okienne oraz drzwiowe. Przed pracami planujemy przygotowanie miejsca, zabezpieczenie podłóg, dostęp i harmonogram.",
+  "sections": [
+    {
+      "heading": "Na czym polega ciepły montaż?",
+      "body": "Szczelinę między ramą a murem zamykamy trzema warstwami: od środka taśma albo membrana paroszczelna, w środku pianka poliuretanowa, od zewnątrz taśma paroprzepuszczalna. Wilgoć z pomieszczenia nie dochodzi do pianki, a to, co dostanie się do środka, może odparować, więc połączenie długo zachowuje izolacyjność."
+    },
+    {
+      "heading": "Montaż w warstwie ocieplenia",
+      "body": "W nowych domach z grubym ociepleniem okno można wysunąć w warstwę izolacji na konsolach stalowych albo w systemie ciepłego parapetu. Znika wtedy zimna krawędź wokół ramy. Decydujemy o tym przy pomiarze, razem z parapetem i skrzynką rolety."
+    },
+    {
+      "heading": "Jak przygotowujemy dom?",
+      "body": "Przed wymianą zabezpieczamy podłogi i meble folią, stare okna wyjmujemy od strony pokoju jedno po drugim i wywozimy z budowy. Typowy dom z dziesięcioma, dwunastoma oknami to jeden lub dwa dni pracy. Tynki i malowanie ościeży ustalamy osobno."
+    },
+    {
+      "heading": "Serwis i regulacja",
+      "body": "Okucia warto sprawdzić i nasmarować raz w roku. Serwisant reguluje skrzydła, które opadają lub ocierają, wymienia zużyte uszczelki i klamki oraz sprawdza otwory odwadniające. Serwisujemy okna od nas i od innych wykonawców."
+    },
+    {
+      "heading": "Gwarancja na montaż",
+      "body": "Gwarancja na montaż jest zapisana w zamówieniu obok gwarancji producenta na produkt. Jeśli w tym czasie skrzydło albo uszczelka wymaga poprawki, przyjeżdżamy bezpłatnie i zapisujemy wykonane prace w karcie serwisowej."
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o pomiar",
+    "href": "/contact/"
+  }
+}

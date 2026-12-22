@@ -1,0 +1,396 @@
+/* Portal: tokeny i wspólne klocki salonu okien i drzwi. Granat to rama i działanie,
+   chłodne dzienne tło to przestrzeń salonu, dąb pojawia się tylko w detalu próbek. */
+:root {
+  --portal-navy: #143149;
+  --portal-navy-deep: #0d2235;
+  --portal-navy-soft: #1e4262;
+  --portal-daylight: #edf1f4;
+  --portal-daylight-deep: #e1e7ec;
+  --portal-surface: #ffffff;
+  --portal-oak: #a97946;
+  --portal-oak-soft: #d9bf9f;
+  --portal-ink: #182b38;
+  --portal-muted: #516776;
+  --portal-line: #cfd8df;
+  --portal-line-strong: #9fb0bd;
+  --portal-on-navy: #f3f6f8;
+  --portal-on-navy-muted: #b4c4d1;
+  --portal-navy-line: #2b4b66;
+  --portal-anthracite: #3b4248;
+  /* Ciepły czerwony tylko dla błędów formularza. */
+  --portal-error: #b3361f;
+
+  --portal-font-display: "Chivo Variable", "Source Sans 3 Variable", sans-serif;
+  --portal-font-body: "Source Sans 3 Variable", sans-serif;
+
+  --portal-wrap: 84rem;
+  --portal-gutter: clamp(1.25rem, 4vw, 3rem);
+  --portal-radius-photo: 0.875rem;
+  --portal-radius-frame: 1rem;
+  --portal-radius-btn: 0.5rem;
+  /* Grubość ramy okna: jedna wartość dla hero, skrzydeł i podziałów. */
+  --portal-frame: clamp(0.5rem, 1vw, 0.875rem);
+  --portal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --portal-section-y: clamp(4.5rem, 9vw, 7.5rem);
+
+  /* Portal: wspólne komponenty (przełącznik języka, formularz) czytają te tokeny. */
+  --color-brand-primary: var(--portal-navy);
+  --color-brand-dark: var(--portal-ink);
+  --color-brand-light: var(--portal-daylight);
+  --color-primary: var(--portal-navy);
+  --color-on-surface: var(--portal-ink);
+  --color-on-surface-variant: var(--portal-muted);
+  --color-outline-variant: var(--portal-line);
+  --ui-bg-page: var(--portal-daylight);
+  --ui-bg-base: var(--portal-daylight-deep);
+}
+
+/* Body zostaje bez warstwy: reguła body z motywu nie jest w warstwie i wygrałaby z klasą. */
+body.portal-page {
+  background: var(--portal-daylight);
+  color: var(--portal-ink);
+  font-family: var(--portal-font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Warstwa components: utilities Tailwinda wygrywają z klockami Portalu, a reguły bez warstwy
+   z komponentów nadal mają pierwszeństwo. */
+@layer components {
+
+/* clip zamiast hidden: nie tworzy kontenera przewijania, więc sticky dalej działa. */
+.portal-page main,
+.portal-page footer {
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--portal-navy);
+  color: var(--portal-on-navy);
+}
+
+.portal-wrap {
+  width: 100%;
+  max-width: var(--portal-wrap);
+  margin-inline: auto;
+  padding-inline: var(--portal-gutter);
+}
+
+.portal-section {
+  padding-block: var(--portal-section-y);
+}
+
+/* Typografia: Chivo daje szeroki, rzemieślniczy nagłówek, Source Sans 3 spokojną treść. */
+.portal-h1,
+.portal-h2,
+.portal-h3 {
+  font-family: var(--portal-font-display);
+  font-weight: 700;
+  color: inherit;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.portal-h1 {
+  font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.portal-h2 {
+  font-size: clamp(2rem, 1.35rem + 2.6vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.portal-h3 {
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.portal-lead {
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  line-height: 1.55;
+  color: var(--portal-muted);
+  max-width: 34rem;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.portal-on-navy .portal-lead {
+  color: var(--portal-on-navy-muted);
+}
+
+/* Przyciski: granatowy prostokąt z małym promieniem jak okucie, strzałka przesuwa się przy hover. */
+.portal-btn {
+  --btn-bg: var(--portal-navy);
+  --btn-fg: var(--portal-on-navy);
+  --btn-bd: var(--portal-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0 1.375rem;
+  border: 1.5px solid var(--btn-bd);
+  border-radius: var(--portal-radius-btn);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font: 600 1.0625rem/1 var(--portal-font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 240ms var(--portal-ease),
+    border-color 240ms var(--portal-ease),
+    color 240ms var(--portal-ease),
+    box-shadow 240ms var(--portal-ease);
+}
+
+.portal-btn svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  transition: transform 320ms var(--portal-ease);
+}
+
+.portal-btn:hover {
+  --btn-bg: var(--portal-navy-deep);
+  --btn-bd: var(--portal-navy-deep);
+  box-shadow: 0 10px 24px -14px rgb(13 34 53 / 0.7);
+}
+
+.portal-btn:hover svg {
+  transform: translateX(0.25rem);
+}
+
+.portal-btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--portal-navy);
+  --btn-bd: var(--portal-line-strong);
+}
+
+.portal-btn--ghost:hover {
+  --btn-bg: var(--portal-surface);
+  --btn-fg: var(--portal-navy);
+  --btn-bd: var(--portal-navy);
+  box-shadow: none;
+}
+
+.portal-btn--light {
+  --btn-bg: var(--portal-surface);
+  --btn-fg: var(--portal-navy);
+  --btn-bd: var(--portal-surface);
+}
+
+.portal-btn--light:hover {
+  --btn-bg: var(--portal-daylight);
+  --btn-fg: var(--portal-navy-deep);
+  --btn-bd: var(--portal-daylight);
+}
+
+.portal-btn--sm {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-size: 1rem;
+}
+
+/* Link tekstowy z podkreśleniem, które rośnie od lewej. */
+.portal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--portal-navy);
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  padding-bottom: 0.125rem;
+  transition: background-size 360ms var(--portal-ease);
+}
+
+.portal-link svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 320ms var(--portal-ease);
+}
+
+.portal-link:hover {
+  background-size: 100% 1.5px;
+}
+
+.portal-link:hover svg {
+  transform: translateX(0.25rem);
+}
+
+.portal-on-navy .portal-link {
+  color: var(--portal-on-navy);
+}
+
+/* Fokus klawiatury: granat na jasnym, biel na granatowym. */
+:where(.portal-page) :is(a, button, summary, [tabindex], input, select, textarea):focus-visible {
+  outline: 2px solid var(--portal-navy);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+:where(.portal-page) .portal-on-navy :is(a, button, summary, [tabindex]):focus-visible {
+  outline-color: var(--portal-on-navy);
+}
+
+/* Rama (DEC-01): granatowy profil wokół zdjęcia, ten sam we wszystkich kadrach produktów. */
+.portal-frame {
+  position: relative;
+  border: var(--portal-frame) solid var(--portal-navy);
+  border-radius: var(--portal-radius-frame);
+  background: var(--portal-navy);
+  overflow: hidden;
+}
+
+.portal-frame > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--portal-radius-frame) - var(--portal-frame) * 0.6);
+}
+
+/* Szyna (DEC-03): fragment ramy grupujący treść, z etykietą na jasnym tle. */
+.portal-rail {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--portal-navy);
+  font: 700 0.9375rem/1.2 var(--portal-font-display);
+  letter-spacing: -0.005em;
+}
+
+.portal-rail::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--portal-navy);
+}
+
+.portal-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-page *,
+  .portal-page *::before,
+  .portal-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+}
+
+/* Przełącznik języka Portala w kształtach Portalu: okucie 8 px zamiast pigułki.
+   Ten blok zostaje bez warstwy, bo musi wygrać z reguł Portala bez warstwy. */
+.portal-page .lang-menu__toggle,
+.portal-page .lang-menu__list {
+  border-radius: var(--portal-radius-btn);
+}
+
+.portal-page .lang-segmented {
+  border-radius: var(--portal-radius-btn);
+  background: var(--portal-surface);
+}
+
+.portal-page .lang-segmented__option {
+  border-radius: 0.375rem;
+  color: var(--portal-muted);
+}
+
+.portal-page .lang-segmented__option:hover {
+  color: var(--portal-navy);
+}
+
+.portal-page .lang-segmented__option.is-current {
+  background: var(--portal-navy);
+  color: var(--portal-on-navy);
+}
+
+.portal-drawer .lang-segmented {
+  justify-self: start;
+}
+
+/* Formularz Portala w kształtach Portalu: biała tafla na dziennym tle, pola z promieniem okucia. */
+.portal-page .contact-form {
+  border-radius: var(--portal-radius-frame);
+  box-shadow: none;
+  border-top: var(--portal-frame) solid var(--portal-navy);
+}
+
+.portal-page .contact-form h2 {
+  font-family: var(--portal-font-display);
+  color: var(--portal-navy);
+  letter-spacing: -0.02em;
+}
+
+.portal-page .contact-form .ui-form-input,
+.portal-page .contact-form .ui-form-textarea,
+.portal-page .contact-form .contact-select__trigger {
+  border-radius: var(--portal-radius-btn);
+  background: var(--portal-daylight);
+  border-color: var(--portal-line);
+}
+
+.portal-page .contact-form .ui-form-input:focus,
+.portal-page .contact-form .ui-form-textarea:focus,
+.portal-page .contact-form .contact-select__trigger:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--portal-navy) 22%, transparent);
+}
+
+.portal-page .contact-form [data-contact-submit] {
+  border-radius: var(--portal-radius-btn);
+  background: var(--portal-navy);
+  color: var(--portal-on-navy);
+}
+
+.portal-page .contact-form [data-contact-submit]:hover {
+  background: var(--portal-navy-deep);
+}
+
+/* Microinteractions: window glyphs open like a sash and foil swatches fan out like a sample book. */
+.p-proc__glyph {
+  transform-origin: 12% 50%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.p-proc__step:hover .p-proc__glyph {
+  transform: perspective(160px) rotateY(-28deg);
+}
+
+.p-show__swatches span {
+  transform-origin: 50% 100%;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.p-show__compare div:hover .p-show__swatches span {
+  transform: translateY(-0.25rem) rotate(calc((var(--i, 0) - 1.5) * 8deg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-proc__glyph,
+  .p-show__swatches span {
+    transition: none;
+  }
+
+  .p-proc__step:hover .p-proc__glyph,
+  .p-show__compare div:hover .p-show__swatches span {
+    transform: none;
+  }
+}

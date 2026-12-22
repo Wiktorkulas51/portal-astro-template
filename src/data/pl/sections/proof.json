@@ -1,0 +1,23 @@
+{
+  "title": "Dobór, pomiar i montaż w jednym miejscu",
+  "description": "W salonie Portal Okna i Drzwi w Rzeszowie dobierzesz stolarkę, umówisz pomiar i ustalisz szczegóły dostawy oraz montażu.",
+  "image": {
+    "alt": "Ekspozycja okien i drzwi w salonie",
+    "placeholder": "Ekspozycja okien i drzwi w salonie",
+    "src": "/images/demo/showroom.webp"
+  },
+  "stats": [
+    {
+      "value": "PCV i aluminium",
+      "label": "Okna do domu"
+    },
+    {
+      "value": "Pomiar na miejscu",
+      "label": "Przed wyceną"
+    },
+    {
+      "value": "Montaż i serwis",
+      "label": "Od doboru po regulację"
+    }
+  ]
+}

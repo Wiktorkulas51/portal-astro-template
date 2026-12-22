@@ -1,0 +1,182 @@
+---
+// Nagłówki podstron. Typ B: tekst po lewej, zdjęcie w granatowej ramie z jednym podziałem
+// i przesuniętym obrysem po prawej, jak mniejsze okno z hero. Typ C: kompaktowy nagłówek
+// tekstowy dokumentów na szynie ramy.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import PortalIcon from './PortalIcon.astro';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  type?: 'b' | 'c';
+  title: string;
+  lead?: string;
+  label: string;
+  parent?: Crumb;
+  image?: { src?: string; alt: string };
+  cta?: { label: string; href: string };
+}
+
+const { type = 'b', title, lead, label, parent, image, cta } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { breadcrumbs } = getContent(locale);
+const crumbs: Crumb[] = [{ label: breadcrumbs.homeLabel, href: routePath('home', locale) }, ...(parent ? [parent] : []), { label }];
+---
+
+<section class:list={['p-head', `p-head--${type}`]}>
+  <div class="portal-wrap">
+    <nav class="p-head__crumbs" aria-label={t('pageHero.breadcrumbs')}>
+      <ol>
+        {crumbs.map((crumb) => (
+          <li>{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span aria-current="page">{crumb.label}</span>}</li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="p-head__grid">
+      <div class="p-head__text">
+        <h1 class="portal-h1 p-head__title">{noOrphans(title)}</h1>
+        {lead && <p class="portal-lead">{noOrphans(lead)}</p>}
+        {cta && (
+          <a class="portal-btn" href={cta.href}><span>{cta.label}</span><PortalIcon name="arrow" /></a>
+        )}
+      </div>
+      {type === 'b' && image?.src && (
+        <div class="p-head__window">
+          <span class="p-head__outline" aria-hidden="true"></span>
+          <div class="p-head__frame">
+            <img src={image.src} alt={image.alt} loading="eager" decoding="async" />
+            <span class="p-head__mullion" aria-hidden="true"></span>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .p-head {
+    padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(3rem, 6vw, 5rem);
+  }
+
+  .p-head__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    margin: 0 0 clamp(1.75rem, 4vw, 3rem);
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+    color: var(--portal-muted);
+  }
+
+  .p-head__crumbs li + li::before {
+    content: "/";
+    margin-right: 0.5rem;
+    color: var(--portal-line-strong);
+  }
+
+  .p-head__crumbs a {
+    color: var(--portal-muted);
+    text-decoration: none;
+  }
+
+  .p-head__crumbs a:hover {
+    color: var(--portal-navy);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .p-head__crumbs [aria-current] {
+    color: var(--portal-ink);
+    font-weight: 600;
+  }
+
+  .p-head__grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3rem);
+    align-items: center;
+  }
+
+  .p-head__text {
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+
+  .p-head__title {
+    color: var(--portal-navy);
+    font-size: clamp(2.375rem, 1.5rem + 3.4vw, 4.5rem);
+    max-width: 15ch;
+  }
+
+  .p-head__window {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .p-head__outline {
+    position: absolute;
+    z-index: -1;
+    inset: calc(clamp(0.75rem, 1.5vw, 1.25rem) * -1) calc(clamp(0.75rem, 1.5vw, 1.25rem) * -1) 25% 30%;
+    border: 2px solid var(--portal-navy);
+    border-radius: calc(var(--portal-radius-frame) + 0.25rem);
+  }
+
+  .p-head__frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border: var(--portal-frame) solid var(--portal-navy);
+    border-radius: var(--portal-radius-frame);
+    background: var(--portal-navy);
+    overflow: hidden;
+    box-shadow: 0 34px 50px -36px rgb(13 34 53 / 0.6);
+  }
+
+  .p-head__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: calc(var(--portal-radius-frame) * 0.4);
+  }
+
+  .p-head__mullion {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 64%;
+    width: var(--portal-frame);
+    background: var(--portal-navy);
+    box-shadow: 6px 0 14px -6px rgb(13 34 53 / 0.45);
+  }
+
+  /* Typ C: dokumenty bez zdjęcia, tytuł na szynie ramy. */
+  .p-head--c {
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .p-head--c .p-head__text {
+    padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+    border-bottom: 3px solid var(--portal-navy);
+  }
+
+  .p-head--c .p-head__title {
+    max-width: 20ch;
+    font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  }
+
+  @media (min-width: 64rem) {
+    .p-head--b .p-head__grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: 4.5rem;
+    }
+  }
+</style>

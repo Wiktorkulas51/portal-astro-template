@@ -1,0 +1,40 @@
+{
+  "seo": {
+    "title": "Okna",
+    "description": "Okna do nowych domów i wymiany w Rzeszowie"
+  },
+  "label": "Okna",
+  "heroImage": {
+    "alt": "Dłoń otwiera białe okno rozwierno-uchylne nad dębowym parapetem",
+    "src": "/images/demo/head-windows.webp"
+  },
+  "tagline": "Usługi, okna",
+  "title": "Wybierz okna dla komfortu na co dzień",
+  "lead": "Porównaj okna PCV i aluminiowe do nowego domu albo wymiany. Zapytaj o bezpłatny pomiar, przynieś projekt, orientacyjne wymiary lub zdjęcia.",
+  "sections": [
+    {
+      "heading": "PCV czy aluminium: co pasuje do mojego domu?",
+      "body": "Okna PCV na profilach pięcio- lub sześciokomorowych pasują do większości otworów w domu jednorodzinnym i są tańsze. Aluminium z przekładką termiczną sprawdza się przy dużych przesuwach i przeszkleniach narożnych, bo smukła rama uniesie cięższe szkło. W salonie otworzysz oba warianty obok siebie."
+    },
+    {
+      "heading": "Jak porównywać współczynnik Uw?",
+      "body": "Uw to przenikanie ciepła przez całe okno: ramę, szybę i ramkę dystansową razem, w W/(m²K). Od 2021 roku warunki techniczne wymagają w nowych domach Uw nie wyższego niż 0,9. Okna PCV z pakietem trzyszybowym osiągają zwykle 0,7 do 0,9, więc porównuj oferty dla tego samego wymiaru i konfiguracji, nie tylko współczynnik szyby Ug."
+    },
+    {
+      "heading": "Jakie szyby i okucia polecamy?",
+      "body": "Do większości pomieszczeń pakiet trzyszybowy z ciepłą ramką i Ug 0,5. Na parterze proponujemy szybę klejoną P4 i okucia antywłamaniowe, w łazience szybę matową. Skrzydła rozwierno-uchylne to standard, a w pokoju dziecka warto rozważyć klamkę, która najpierw uchyla."
+    },
+    {
+      "heading": "Jaka jest gwarancja?",
+      "body": "Masz dwa lata rękojmi z mocy prawa. Do tego gwarancja producenta, zwykle pięć lat na profile i okucia, zapisana w zamówieniu dla wybranego modelu, razem z gwarancją na montaż i sposobem zgłaszania usterki."
+    },
+    {
+      "heading": "Ulga termomodernizacyjna",
+      "body": "Wymiana okien w domu jednorodzinnym może wejść do ulgi termomodernizacyjnej. Zasady i limity się zmieniają, więc sprawdź je w urzędzie skarbowym. Wystawiamy fakturę, na której okna i montaż są osobnymi pozycjami."
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o pomiar",
+    "href": "/contact/"
+  }
+}

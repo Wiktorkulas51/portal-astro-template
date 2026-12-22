@@ -1,0 +1,67 @@
+{
+  "submitLabel": "Send enquiry",
+  "submittingLabel": "Sending...",
+  "loadingTitle": "Sending your enquiry",
+  "loadingMessage": "Please wait a moment.",
+  "successTitle": "Enquiry sent",
+  "errorTitle": "We could not send your enquiry",
+  "resetLabel": "Send another enquiry",
+  "retryLabel": "Try again",
+  "successMessage": "Thank you for your message. We will reply as soon as we can.",
+  "errorMessage": "We could not send your message. Please try again.",
+  "networkError": "No internet connection. Check your network and try again.",
+  "privacyNote": "By sending the form you agree to be contacted about your enquiry.",
+  "privacyLinkLabel": "privacy policy",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Ask about a measurement",
+  "intro": "Tell us your town, the products you are considering and your preferred timing. You can also call the showroom.",
+  "endpoint": "",
+  "demoMessage": "Your message was not sent. Please contact us by phone or email.",
+  "validation": {
+    "required": "Fill in this field.",
+    "email": "Enter a valid e-mail address.",
+    "invalid": "Check the value in this field."
+  },
+  "serviceField": {
+    "name": "service",
+    "label": "What is your enquiry about?",
+    "placeholder": "Choose a product or service",
+    "otherOption": "Something else"
+  },
+  "rodoConsent": "By sending the form you agree to be contacted about your enquiry and confirm that you have read the",
+  "consentNote": "By sending the form, you agree to be contacted about your enquiry and confirm you have read our",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Anna Kowalska",
+      "autoComplete": "name"
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "type": "tel",
+      "required": false,
+      "placeholder": "+48 17 000 42 10",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "email",
+      "required": true,
+      "placeholder": "anna.kowalska@poczta.pl",
+      "autoComplete": "email"
+    },
+    {
+      "name": "message",
+      "label": "Message",
+      "type": "textarea",
+      "required": true,
+      "placeholder": "Tell us which products or installation you need.",
+      "rows": 5
+    }
+  ]
+}

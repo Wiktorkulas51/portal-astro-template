@@ -1,0 +1,59 @@
+---
+// Zamknięcie strony: zaproszenie na pomiar obok zdjęcia pomiaru w ramie z podziałem.
+// Stoi tuż nad stopką, więc jego dolna krawędź przechodzi w próg granatowego pasa.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import PortalIcon from './PortalIcon.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { cta, company, showroom } = getContent(locale);
+const { title = cta.title, description = cta.description } = Astro.props;
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+const image = showroom.detailImage;
+---
+
+<section class="portal-section p-measure" aria-labelledby="measure-title">
+  <div class="portal-wrap p-measure__grid grid items-center gap-10 min-[64rem]:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] min-[64rem]:gap-16">
+    <div class="p-measure__text grid justify-items-start gap-5">
+      <h2 id="measure-title" class="portal-h2 max-w-[12ch]">{noOrphans(title)}</h2>
+      <p class="portal-lead">{noOrphans(description)}</p>
+      <div class="p-measure__actions mt-2 flex flex-wrap gap-3">
+        <a class="portal-btn" href={cta.cta.href}><span>{cta.cta.label}</span><PortalIcon name="arrow" /></a>
+        <a class="portal-btn portal-btn--ghost" href={phoneHref}><PortalIcon name="phone" /><span>{t('portal.call')} {company.phone}</span></a>
+      </div>
+    </div>
+    {image?.src && (
+      <div class="p-measure__window">
+        <div class="portal-frame p-measure__frame aspect-[3/2]">
+          <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+          <span class="p-measure__mullion absolute bottom-0 top-0 left-[38%] w-[var(--portal-frame)] bg-(--portal-navy) shadow-[6px_0_14px_-6px_rgb(13_34_53/0.45)]" aria-hidden="true"></span>
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  /* Padding, kolor i rozmiar nagłówka zostają w CSS: .portal-section i .portal-h2 są regułami
+     bez warstwy, które wygrywają z klasami Tailwinda. */
+  .p-measure {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .p-measure__text .portal-h2 {
+    color: var(--portal-navy);
+    font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+  }
+
+  .p-measure__actions .portal-btn--ghost :global(.portal-icon) {
+    transform: none;
+  }
+</style>

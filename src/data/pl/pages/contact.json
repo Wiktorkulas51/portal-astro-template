@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Kontakt Portal Okna i Drzwi",
+    "description": "Odwiedź salon przy ul. Stolarskiej 12 w Rzeszowie lub zapytaj o bezpłatny pomiar."
+  },
+  "label": "Kontakt",
+  "heroImage": {
+    "src": "/images/demo/team-measurement.webp",
+    "alt": "Pracownik mierzy okno w domu klienta"
+  },
+  "contactCard": {
+    "title": "Kontakt z salonem",
+    "phone": "Telefon",
+    "email": "E-mail",
+    "hours": "Godziny otwarcia",
+    "address": "Adres"
+  },
+  "tagline": "Kontakt",
+  "title": "Opowiedz o swoim domu",
+  "lead": "Zapytaj o bezpłatny pomiar. Podaj miejscowość, produkty i planowany termin. Możesz też zadzwonić do salonu lub napisać e-mail.",
+  "sections": [
+    {
+      "heading": "Jakie informacje podać?",
+      "body": "Napisz, czy budujesz dom, czy wymieniasz okna i drzwi, jakie produkty rozważasz, w jakiej miejscowości znajduje się inwestycja i jaki termin Ci odpowiada."
+    },
+    {
+      "heading": "Co dalej?",
+      "body": "Doradca oddzwania w ciągu jednego dnia roboczego, dopytuje o szczegóły i proponuje termin pomiaru. Po pomiarze dostajesz wycenę na piśmie."
+    }
+  ]
+}

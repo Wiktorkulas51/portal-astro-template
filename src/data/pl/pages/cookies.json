@@ -1,0 +1,12 @@
+{
+  "seo": {
+    "title": "Polityka cookies",
+    "description": "Jakich plików cookies i pamięci przeglądarki używa serwis {{COMPANY_NAME}} i jak nimi zarządzać."
+  },
+  "label": "Cookies",
+  "tagline": "Prawne",
+  "title": "Polityka cookies",
+  "lead": "Wyjaśnia, jakich plików cookies i pamięci przeglądarki używa serwis, co zapamiętuje baner zgody i jak zmienić swój wybór.",
+  "lastUpdated": "24 października 2026",
+  "body": "Serwis internetowy {{COMPANY_NAME}} nie używa plików cookies analitycznych ani marketingowych. Zapisuje natomiast Twój wybór w banerze zgody w pamięci przeglądarki. Ten dokument opisuje, co jest zapisywane i jak tym zarządzać.\n\n## 1. Czym są pliki cookies?\n\nPliki cookies to niewielkie pliki tekstowe zapisywane na urządzeniu przez przeglądarkę internetową. Pozwalają stronie rozpoznać urządzenie i zapamiętać wybrane ustawienia. Podobną rolę pełni pamięć przeglądarki (localStorage), w której zapisujemy wybór w banerze.\n\n## 2. Pamięć niezbędna do działania banera\n\nBaner zgody zapisuje Twój wybór w pamięci przeglądarki na Twoim urządzeniu. Dzięki temu nie pyta o zgodę przy każdej wizycie. Ten zapis nie zawiera danych pozwalających na identyfikację osoby i nie jest wysyłany do serwera przy każdym wejściu na stronę. Bez niego strona działałaby poprawnie, ale baner pojawiałby się przy każdej wizycie.\n\n## 3. Pliki analityczne i marketingowe\n\nStrona nie ładuje narzędzi analitycznych ani marketingowych, dlatego nie ustawiamy takich plików cookies. Dostawca hostingu może prowadzić standardowe logi serwera, opisane w polityce prywatności.\n\n## 4. Wybór i jego zmiana\n\nWybór możesz zmienić lub wycofać w każdej chwili, usuwając dane witryny z ustawień przeglądarki. Po tym baner pojawi się ponownie.\n\n## 5. Zarządzanie plikami cookies w przeglądarce\n\nWiększość przeglądarek domyślnie akceptuje pliki cookies. Możesz zmienić te ustawienia, blokując pliki cookies albo włączając powiadomienie przy każdym zapisie. Ograniczenie cookies może wpłynąć na działanie niektórych funkcji strony.\n\n## 6. Okres przechowywania\n\nPliki cookies mogą być sesyjne, czyli usuwane po zamknięciu przeglądarki, albo stałe, czyli przechowywane przez określony czas lub do momentu ich ręcznego usunięcia. Zapis wyboru w pamięci przeglądarki pozostaje na urządzeniu do momentu jego usunięcia przez Ciebie.\n\n## 7. Kontakt\n\nW pytaniach dotyczących plików cookies napisz na adres {{COMPANY_EMAIL}}."
+}

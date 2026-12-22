@@ -1,0 +1,178 @@
+---
+// [home 7] Opinie jako okno trójdzielne: trzy szyby w jednej cienkiej ramie, bez gwiazdek i awatarów.
+// Ze zdjęciem realizacji szyby układają się pionowo obok kadru domu, bez niego poziomo.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { noOrphans } from '@/utils/typography';
+
+interface Props {
+  showImage?: boolean;
+}
+
+const { showImage = true } = Astro.props;
+const locale = getLocale(Astro);
+const { testimonials } = getContent(locale);
+const image = showImage ? testimonials.image : undefined;
+---
+
+<section class:list={['portal-section p-voices', image?.src && 'p-voices--photo']} aria-labelledby="voices-title">
+  <div class="portal-wrap p-voices__grid">
+    <div class="p-voices__head">
+      <h2 id="voices-title" class="portal-h2">{noOrphans(testimonials.title)}</h2>
+      {/* Why: the average score was in the data but never shown; it stays a number, without stars, like the rest of the section. */}
+      {testimonials.rating && (
+        <p class="p-voices__score"><strong>{testimonials.rating.score}</strong><span>{testimonials.rating.label}</span></p>
+      )}
+    </div>
+    {image?.src && (
+      <div class="portal-frame p-voices__photo">
+        <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+      </div>
+    )}
+    <ul class="p-voices__window">
+      {testimonials.items.map((item) => (
+        <li>
+          <figure>
+            <blockquote><p>{noOrphans(item.quote)}</p></blockquote>
+            <figcaption>
+              <span class="p-voices__author">{item.author}</span>
+              {item.role && <span class="p-voices__role">{item.role}</span>}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .p-voices {
+    padding-top: 0;
+  }
+
+  .p-voices .portal-h2 {
+    color: var(--portal-navy);
+    max-width: 18ch;
+  }
+
+  .p-voices__head {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .p-voices__score {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin: 0;
+    color: var(--portal-muted);
+  }
+
+  .p-voices__score strong {
+    font: 700 clamp(2rem, 1.6rem + 1vw, 2.5rem)/1 var(--portal-font-display);
+    color: var(--portal-navy);
+    letter-spacing: -0.02em;
+  }
+
+  .p-voices__window {
+    display: grid;
+    gap: 3px;
+    margin: 0;
+    padding: 3px;
+    list-style: none;
+    border-radius: calc(var(--portal-radius-frame) + 3px);
+    background: var(--portal-navy);
+  }
+
+  .p-voices__window li {
+    display: flex;
+    border-radius: calc(var(--portal-radius-frame) - 2px);
+    background: var(--portal-surface);
+  }
+
+  .p-voices__window figure {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.75rem;
+    margin: 0;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .p-voices__window blockquote {
+    margin: 0;
+  }
+
+  .p-voices__window blockquote p {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--portal-ink);
+  }
+
+  .p-voices__window figcaption {
+    display: grid;
+    gap: 0.125rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--portal-line);
+  }
+
+  .p-voices__author {
+    font: 700 1.0625rem/1.3 var(--portal-font-display);
+    color: var(--portal-navy);
+  }
+
+  .p-voices__role {
+    color: var(--portal-muted);
+    font-size: 0.9375rem;
+  }
+
+  .p-voices__photo {
+    aspect-ratio: 3 / 2;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .p-voices:not(.p-voices--photo) .p-voices__window {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Zdjęcie domu stoi po lewej na całą wysokość, bo zaproszenie na pomiar niżej ma kadr po prawej. */
+    .p-voices--photo .p-voices__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: auto 1fr;
+      column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .p-voices--photo .p-voices__head {
+      grid-column: 2;
+    }
+
+    .p-voices--photo .p-voices__photo {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      aspect-ratio: auto;
+      margin: 0;
+    }
+
+    .p-voices--photo .p-voices__window {
+      grid-column: 2;
+      align-self: start;
+    }
+
+    .p-voices--photo .p-voices__window figure {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 11rem;
+      align-items: start;
+      gap: 2rem;
+    }
+
+    .p-voices--photo .p-voices__window figcaption {
+      padding: 0 0 0 1.5rem;
+      border-top: 0;
+      border-left: 1px solid var(--portal-line);
+    }
+  }
+</style>

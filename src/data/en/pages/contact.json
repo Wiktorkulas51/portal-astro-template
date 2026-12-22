@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Visit our showroom in Rzeszów | Portal Windows and Doors",
+    "description": "Visit our showroom at ul. Stolarska 12 in Rzeszów or ask about a free measurement. Call, email or write, and we will plan the next step with you."
+  },
+  "label": "Contact",
+  "heroImage": {
+    "src": "/images/demo/team-measurement.webp",
+    "alt": "A team member measuring a window at a home"
+  },
+  "contactCard": {
+    "title": "Contact the showroom",
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Opening hours",
+    "address": "Address"
+  },
+  "tagline": "Contact",
+  "title": "Tell us about your home project",
+  "lead": "Ask about a free measurement. Tell us your town, the products you are considering and your preferred timing. You can also call or email the showroom.",
+  "sections": [
+    {
+      "heading": "What details are useful?",
+      "body": "Share whether you are building or replacing windows and doors, the products you are considering, your town and preferred timing."
+    },
+    {
+      "heading": "What happens next?",
+      "body": "An adviser calls you back within one working day, asks about the details and suggests a date for the measurement. After the visit you get a written quote."
+    }
+  ]
+}

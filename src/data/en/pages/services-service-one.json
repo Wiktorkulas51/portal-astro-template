@@ -1,0 +1,40 @@
+{
+  "seo": {
+    "title": "PVC and aluminium windows in Rzeszów | Portal Windows and Doors",
+    "description": "Windows for new builds and replacements in Rzeszów: PVC or aluminium, the Uw value explained, and a written quote after a free measurement at your home."
+  },
+  "label": "Windows",
+  "heroImage": {
+    "alt": "Hand opening a white tilt and turn window above an oak sill",
+    "src": "/images/demo/head-windows.webp"
+  },
+  "tagline": "Services, windows",
+  "title": "Choose windows for comfort and everyday use",
+  "lead": "Compare PVC and aluminium windows for a new home or replacement. Ask about a free measurement and bring your plans, approximate dimensions or photos.",
+  "sections": [
+    {
+      "heading": "PVC or aluminium: which suits my home?",
+      "body": "PVC windows with five or six chamber profiles cover most openings in a family home and cost less. Aluminium with a thermal break suits large sliding doors and corner glazing, because slimmer frames carry heavier glass. In the showroom you can open both side by side and compare the sightlines."
+    },
+    {
+      "heading": "How should I compare the Uw value?",
+      "body": "Uw is the heat transfer through the whole window: frame, glazing unit and spacer together, in W/(m²K). Since 2021 Polish building rules require Uw of 0.9 or lower for windows in new homes. Triple glazed PVC windows usually reach 0.7 to 0.9, so compare offers for the same size and configuration, not only the glass value Ug."
+    },
+    {
+      "heading": "Which glazing and hardware do we recommend?",
+      "body": "For most rooms a triple glazing unit with a warm edge spacer and Ug 0.5. On the ground floor we suggest laminated P4 glass and anti-burglary hardware, and in bathrooms obscure glass. Tilt and turn sashes are standard, and a tilt-first handle is worth considering in children's rooms."
+    },
+    {
+      "heading": "How long is the warranty?",
+      "body": "You have two years of statutory liability under Polish law. On top of that the manufacturer's warranty, usually five years for profiles and hardware, is written into the order for the selected model, together with the installation warranty and how to report a fault."
+    },
+    {
+      "heading": "Thermal modernisation tax relief",
+      "body": "Window replacement in a single-family home can count towards the thermal modernisation tax relief. The rules and limits change, so check them with your tax office. We give you an invoice that lists the windows and installation separately."
+    }
+  ],
+  "cta": {
+    "label": "Ask about measurement",
+    "href": "/contact/"
+  }
+}

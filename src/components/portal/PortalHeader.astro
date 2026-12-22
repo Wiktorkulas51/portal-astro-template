@@ -1,0 +1,253 @@
+---
+// Nagłówek salonu w dwóch poziomach: górą nazwa, adres i kontakt, dołem produkty na granatowej
+// szynie jak nadproże okna. Statyczny, bez pływającej pigułki.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { currentRoute, routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import LanguageSwitcher from '@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro';
+import PortalLogo from './PortalLogo.astro';
+import PortalIcon from './PortalIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { header, company } = getContent(locale);
+const route = currentRoute(Astro.url);
+const here = route ? routePath(route.id, locale) : Astro.url.pathname;
+const home = routePath('home', locale);
+const isActive = (href: string) => (href === home ? here === href : here.startsWith(href));
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+
+const servicesItem = header.items.find((item) => item.children?.length);
+const products = servicesItem?.children ?? [];
+const pages = header.items.filter((item) => item !== servicesItem);
+---
+
+<header class="portal-head">
+  <div class="portal-wrap portal-head__top">
+    <PortalLogo />
+    <p class="portal-head__salon">
+      <span class="portal-head__fact"><PortalIcon name="pin" /><span>{company.address}, {company.city}</span></span>
+      <span class="portal-head__fact"><PortalIcon name="clock" /><span>{t('portal.hoursShort')}</span></span>
+    </p>
+    <div class="portal-head__actions">
+      <a class="portal-head__phone" href={phoneHref}>
+        <PortalIcon name="phone" />
+        <span>{company.phone}</span>
+      </a>
+      <div class="portal-head__lang"><LanguageSwitcher /></div>
+      <a class="portal-btn portal-btn--sm portal-head__cta" href={header.cta.href}>
+        <span class="portal-head__cta-long">{header.cta.label}</span>
+        <span class="portal-head__cta-short">{t('portal.measureShort')}</span>
+      </a>
+      <button type="button" class="portal-head__menu" data-navbar-toggle aria-expanded="false" aria-controls="site-nav-drawer" aria-label={header.aria.menuOpen}>
+        <PortalIcon name="menu" />
+      </button>
+    </div>
+  </div>
+
+  <div class="portal-wrap">
+    <nav class="portal-head__rail" aria-label={header.aria.navMain} data-portal-magic>
+      <ul class="portal-head__group" aria-label={t('portal.productsNav')}>
+        {products.map((item) => (
+          <li>
+            <a href={item.href} class:list={['portal-head__link', isActive(item.href) && 'is-active']} aria-current={isActive(item.href) ? 'page' : undefined} data-magic-item>
+              {item.label}
+            </a>
+          </li>
+        ))}
+        {servicesItem && (
+          <li>
+            <a href={servicesItem.href} class:list={['portal-head__link portal-head__link--all', here === servicesItem.href && 'is-active']} aria-current={here === servicesItem.href ? 'page' : undefined} data-magic-item>
+              {t('portal.allProducts')}
+            </a>
+          </li>
+        )}
+      </ul>
+      <ul class="portal-head__group portal-head__group--pages">
+        {pages.map((item) => (
+          <li>
+            <a href={item.href} class:list={['portal-head__link', isActive(item.href) && 'is-active']} aria-current={isActive(item.href) ? 'page' : undefined} data-magic-item>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <span class="portal-head__magic" aria-hidden="true" data-magic-line></span>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .portal-head {
+    position: relative;
+    z-index: 40;
+    background: var(--portal-daylight);
+  }
+
+  .portal-head__top {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 4.75rem;
+  }
+
+  .portal-head__salon {
+    display: none;
+    margin: 0 auto 0 1.5rem;
+    gap: 1.5rem;
+    color: var(--portal-muted);
+    font-size: 0.9375rem;
+  }
+
+  .portal-head__fact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .portal-head__fact :global(.portal-icon) {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--portal-navy);
+  }
+
+  .portal-head__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+
+  .portal-head__phone {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    color: var(--portal-navy);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .portal-head__phone:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .portal-head__lang {
+    display: none;
+  }
+
+  .portal-head__cta-long {
+    display: none;
+  }
+
+  .portal-head__menu {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--portal-line-strong);
+    border-radius: var(--portal-radius-btn);
+    background: var(--portal-surface);
+    color: var(--portal-navy);
+    cursor: pointer;
+  }
+
+  .portal-head__rail {
+    position: relative;
+    display: none;
+    justify-content: space-between;
+    gap: 2rem;
+    border-bottom: 3px solid var(--portal-navy);
+  }
+
+  .portal-head__group {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portal-head__link {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.25rem;
+    padding-inline: 1rem;
+    color: var(--portal-ink);
+    font: 600 1.0625rem/1 var(--portal-font-body);
+    text-decoration: none;
+    transition: color 240ms var(--portal-ease);
+  }
+
+  .portal-head__group:first-child li:first-child .portal-head__link {
+    padding-left: 0;
+  }
+
+  .portal-head__group--pages li:last-child .portal-head__link {
+    padding-right: 0;
+  }
+
+  .portal-head__link:hover,
+  .portal-head__link.is-active {
+    color: var(--portal-navy);
+  }
+
+  .portal-head__link--all {
+    color: var(--portal-muted);
+  }
+
+  /* Magic line: odcinek ramy przesuwa się pod wskazany link zamiast zmiany koloru tła. */
+  .portal-head__magic {
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 7px;
+    border-radius: 2px 2px 0 0;
+    background: var(--portal-navy);
+    opacity: 0;
+    transition:
+      transform 420ms var(--portal-ease),
+      width 420ms var(--portal-ease),
+      opacity 200ms ease;
+  }
+
+  @media (min-width: 40rem) {
+    .portal-head__cta-long {
+      display: inline;
+    }
+    .portal-head__cta-short {
+      display: none;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .portal-head__top {
+      min-height: 5.5rem;
+    }
+    .portal-head__menu {
+      display: none;
+    }
+    .portal-head__rail {
+      display: flex;
+    }
+    .portal-head__lang {
+      display: block;
+    }
+    .portal-head__phone {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .portal-head__salon {
+      display: flex;
+    }
+  }
+</style>

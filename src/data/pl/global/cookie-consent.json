@@ -1,0 +1,8 @@
+{
+  "title": "Ustawienia prywatności",
+  "description": "Przechowujemy wyłącznie wybór dotyczący cookies w pamięci przeglądarki. Nie używamy analitycznych ani marketingowych plików cookies.",
+  "acceptLabel": "Akceptuję",
+  "essentialLabel": "Tylko niezbędne",
+  "settingsLabel": "Ustawienia cookies",
+  "privacyHref": "/privacy-policy/"
+}

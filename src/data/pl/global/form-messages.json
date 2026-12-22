@@ -1,0 +1,67 @@
+{
+  "submitLabel": "Wyślij zapytanie",
+  "submittingLabel": "Wysyłanie...",
+  "loadingTitle": "Wysyłamy zapytanie",
+  "loadingMessage": "Poczekaj chwilę.",
+  "successTitle": "Zapytanie wysłane",
+  "errorTitle": "Nie udało się wysłać zapytania",
+  "resetLabel": "Wyślij kolejne zapytanie",
+  "retryLabel": "Spróbuj ponownie",
+  "successMessage": "Dziękujemy za wiadomość. Odpowiemy najszybciej, jak to możliwe.",
+  "errorMessage": "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
+  "networkError": "Brak połączenia z internetem. Sprawdź sieć i spróbuj ponownie.",
+  "privacyNote": "Wysyłając formularz, zgadzasz się na kontakt w sprawie zapytania.",
+  "privacyLinkLabel": "polityką prywatności",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Zapytaj o pomiar",
+  "intro": "Podaj miejscowość, produkty i planowany termin. Możesz też zadzwonić do salonu.",
+  "endpoint": "",
+  "demoMessage": "Wiadomość nie została wysłana. Skontaktuj się z nami telefonicznie lub e-mailem.",
+  "validation": {
+    "required": "Uzupełnij to pole.",
+    "email": "Wpisz poprawny adres e-mail.",
+    "invalid": "Sprawdź wartość w tym polu."
+  },
+  "serviceField": {
+    "name": "service",
+    "label": "Czego dotyczy zapytanie?",
+    "placeholder": "Wybierz produkt lub usługę",
+    "otherOption": "Inna sprawa"
+  },
+  "rodoConsent": "Wysyłając formularz, zgadzasz się na kontakt w sprawie zapytania i potwierdzasz, że znasz naszą",
+  "consentNote": "Wysyłając formularz, zgadzasz się na kontakt w sprawie zapytania i potwierdzasz, że znasz naszą",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Imię i nazwisko",
+      "type": "text",
+      "required": true,
+      "placeholder": "Jan Kowalski",
+      "autoComplete": "name"
+    },
+    {
+      "name": "phone",
+      "label": "Telefon",
+      "type": "tel",
+      "required": false,
+      "placeholder": "+48 17 000 42 10",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "email",
+      "label": "E-mail",
+      "type": "email",
+      "required": true,
+      "placeholder": "jan.kowalski@poczta.pl",
+      "autoComplete": "email"
+    },
+    {
+      "name": "message",
+      "label": "Wiadomość",
+      "type": "textarea",
+      "required": true,
+      "placeholder": "Opisz, jakich produktów lub montażu potrzebujesz.",
+      "rows": 5
+    }
+  ]
+}

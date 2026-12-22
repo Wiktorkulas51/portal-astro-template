@@ -1,0 +1,103 @@
+---
+import Layout from '@layouts/Layout.astro';
+import PortalPageHead from '@components/portal/PortalPageHead.astro';
+import PortalVoices from '@components/portal/PortalVoices.astro';
+import PortalMeasure from '@components/portal/PortalMeasure.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { noOrphans } from '@/utils/typography';
+
+const { workPage } = getContent(getLocale(Astro));
+---
+
+<Layout title={workPage.seo.title} description={workPage.seo.description}>
+  <PortalPageHead
+    title={workPage.title}
+    label={workPage.label}
+    lead={workPage.lead}
+    cta={workPage.cta}
+    image={workPage.heroImage}
+  />
+
+  <section class="portal-section p-work" aria-label={workPage.label}>
+    <div class="portal-wrap">
+      <ul class="p-work__list">
+        {workPage.sections.map((project) => (
+          <li class="p-work__item">
+            {project.image?.src && (
+              <div class="portal-frame p-work__frame">
+                <img src={project.image.src} alt={project.image.alt} loading="lazy" decoding="async" />
+              </div>
+            )}
+            <div class="p-work__text">
+              <h2 class="portal-h2">{noOrphans(project.heading)}</h2>
+              <p class="portal-lead">{noOrphans(project.body)}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <PortalVoices showImage={false} />
+  <PortalMeasure />
+</Layout>
+
+<style>
+  .p-work {
+    padding-top: 0;
+  }
+
+  .p-work__list {
+    display: grid;
+    gap: clamp(3.5rem, 7vw, 6rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .p-work__item {
+    display: grid;
+    gap: 1.75rem;
+    align-items: center;
+  }
+
+  .p-work__frame {
+    aspect-ratio: 3 / 2;
+  }
+
+  .p-work__text {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .p-work__text .portal-h2 {
+    color: var(--portal-navy);
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  }
+
+  @media (min-width: 64rem) {
+    .p-work__item {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 4rem;
+    }
+    /* Co druga realizacja ma zdjęcie po prawej, żeby lista miała rytm. */
+    .p-work__item:nth-child(even) .p-work__frame {
+      order: 2;
+    }
+    .p-work__item:nth-child(even) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .p-work__item:first-child {
+      grid-template-columns: 1fr;
+    }
+    .p-work__item:first-child .p-work__frame {
+      aspect-ratio: 21 / 9;
+    }
+    .p-work__item:first-child .p-work__text {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+</style>

@@ -1,0 +1,34 @@
+{
+  "title": "What is worth settling before you order?",
+  "description": "Six questions worth asking before the quote. The answers help you compare offers and avoid surprises during installation.",
+  "items": [
+    {
+      "question": "How do I compare the Uw value for a whole window?",
+      "answer": "The Uw value applies to a specific configuration, meaning the frame together with the glazing unit. Ask for the figure for the whole window, not only the glass, so the offers can be compared fairly."
+    },
+    {
+      "question": "Will installation leave dust in the home?",
+      "answer": "Before the works we protect floors and furniture, and the old window is removed so dirt is not carried through the rooms. We agree on the scope of protection during the measurement."
+    },
+    {
+      "question": "How long do delivery and installation take?",
+      "answer": "The timing depends on the chosen system and the scope of the order. We confirm it in writing after the measurement, together with the installation date."
+    },
+    {
+      "question": "What does the warranty cover?",
+      "answer": "The warranty covers the profiles, glazing units and hardware, and its scope is written into the contract. Ask about the period and how to report a claim before you sign the order."
+    },
+    {
+      "question": "What does the free measurement include?",
+      "answer": "An adviser comes to the site and checks the opening dimensions and installation conditions. We confirm the scope of the free measurement when you book, so both sides know what is included."
+    },
+    {
+      "question": "Can I use the thermal modernisation tax relief?",
+      "answer": "The thermal modernisation tax relief rules change over time, so we do not give amounts or eligibility conditions here. Check the current official rules with your tax office or on the official tax administration websites."
+    }
+  ],
+  "link": {
+    "label": "View services",
+    "href": "/services/"
+  }
+}

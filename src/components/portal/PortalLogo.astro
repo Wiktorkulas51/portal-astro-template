@@ -1,0 +1,29 @@
+---
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  tone?: 'navy' | 'light';
+  class?: string;
+}
+
+const { tone = 'navy', class: className = '' } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { company } = getContent(locale);
+const logoFile = tone === 'light' ? '/logo-light.svg' : '/logo.svg';
+const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}${logoFile}`;
+const rest = company.name.replace(/^Portal\s*/, '');
+---
+
+<a href={routePath('home', locale)} class:list={['portal-logo inline-flex flex-none flex-col items-start gap-[0.1rem] no-underline', `portal-logo--${tone}`, className]} aria-label={`${company.name}, ${t('portal.home')}`}>
+  <img class="block h-[2.375rem] w-auto" src={src} alt="" width="263" height="64" loading="eager" decoding="async" />
+  {rest && <span class="portal-logo__rest pl-[2.96875rem] text-[0.75rem] font-semibold leading-none tracking-[0.01em] text-(--portal-muted) [font-family:var(--portal-font-body)]">{rest}</span>}
+</a>
+
+<style>
+  /* Kolor wariantu jasnego zostaje w CSS: zależy od modyfikatora na rodzicu. */
+  .portal-logo--light .portal-logo__rest { color: var(--portal-on-navy-muted); }
+</style>

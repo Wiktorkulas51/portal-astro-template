@@ -1,0 +1,22 @@
+{
+  "title": "Okna i drzwi dobrze dobrane do Twojego domu",
+  "description": "Budujesz dom lub wymieniasz stolarkę? W salonie w Rzeszowie porównasz okna PCV i aluminiowe, drzwi, bramy, rolety oraz moskitiery. Zapytaj o bezpłatny pomiar.",
+  "primaryCta": {
+    "label": "Zapytaj o pomiar",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "Poznaj ofertę",
+    "href": "/services/"
+  },
+  "rating": {
+    "score": "4,9",
+    "label": "Klienci o współpracy z nami"
+  },
+  "image": {
+    "alt": "Antracytowe okno w domu, dębowy parapet i widok na ogród",
+    "placeholder": "Antracytowe okno w domu, dębowy parapet i widok na ogród",
+    "src": "/images/demo/hero-window.webp"
+  },
+  "imageNote": "Bezpłatny pomiar w miejscu inwestycji"
+}

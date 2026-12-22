@@ -1,0 +1,90 @@
+---
+import Layout from '@layouts/Layout.astro';
+import PortalPageHead from '@components/portal/PortalPageHead.astro';
+import PortalShowroom from '@components/portal/PortalShowroom.astro';
+import PortalVoices from '@components/portal/PortalVoices.astro';
+import PortalMeasure from '@components/portal/PortalMeasure.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { noOrphans } from '@/utils/typography';
+
+const { aboutPage } = getContent(getLocale(Astro));
+---
+
+<Layout title={aboutPage.seo.title} description={aboutPage.seo.description}>
+  <PortalPageHead
+    title={aboutPage.title}
+    label={aboutPage.label}
+    lead={aboutPage.lead}
+    cta={aboutPage.cta}
+    image={aboutPage.heroImage}
+  />
+
+  <section class="portal-section p-about" aria-label={aboutPage.tagline}>
+    <div class="portal-wrap">
+      <ul class="p-about__panes">
+        {aboutPage.sections.map((section) => (
+          <li>
+            <h2 class="portal-h3">{noOrphans(section.heading)}</h2>
+            <p>{noOrphans(section.body)}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <PortalShowroom />
+  <div class="p-about__voices"><PortalVoices /></div>
+  <PortalMeasure />
+</Layout>
+
+<style>
+  .p-about {
+    padding-top: 0;
+  }
+
+  /* Trzy tematy salonu jako szyby jednego okna: wspólna górna szyna i pionowe słupki. */
+  .p-about__panes {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 3px solid var(--portal-navy);
+  }
+
+  .p-about__panes li {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--portal-line);
+  }
+
+  .p-about__panes .portal-h3 {
+    color: var(--portal-navy);
+  }
+
+  .p-about__panes p {
+    margin: 0;
+    color: var(--portal-muted);
+  }
+
+  .p-about__voices :global(.p-voices) {
+    padding-top: var(--portal-section-y);
+  }
+
+  @media (min-width: 64rem) {
+    .p-about__panes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .p-about__panes li {
+      padding: 2rem 2.5rem 0;
+      border-bottom: 0;
+      border-left: 3px solid var(--portal-navy);
+    }
+    .p-about__panes li:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+</style>

@@ -1,0 +1,43 @@
+{
+  "title": "Porównaj materiały i sposób otwierania na miejscu",
+  "description": "W salonie w Rzeszowie zobaczysz profile, kolory i okucia w rzeczywistym rozmiarze, czego nie pokaże katalog. Przy okazji dobierzesz sposób otwierania do swojego wnętrza.",
+  "image": {
+    "alt": "Ekspozycja okien i drzwi w salonie w Rzeszowie",
+    "placeholder": "Ekspozycja okien i drzwi w salonie w Rzeszowie",
+    "src": "/images/demo/showroom.webp"
+  },
+  "detailImage": {
+    "alt": "Doradca mierzy otwór okienny",
+    "placeholder": "Doradca mierzy otwór okienny",
+    "src": "/images/demo/team-measurement.webp"
+  },
+  "compare": [
+    {
+      "label": "Profil",
+      "description": "PCV lub aluminium, grubość ramy i wygląd przy oknie."
+    },
+    {
+      "label": "Kolor i okleina",
+      "description": "Próbki oglądane w dziennym świetle, nie tylko na ekranie."
+    },
+    {
+      "label": "Klamka i okucia",
+      "description": "Wygodę obsługi i wykończenie sprawdzisz na żywo."
+    },
+    {
+      "label": "Sposób otwierania",
+      "description": "Kierunek otwierania i funkcje uchylne dobierzemy do pomieszczenia."
+    }
+  ],
+  "questionsTitle": "Zapytaj doradcę",
+  "questions": [
+    "Który profil lepiej sprawdzi się na mojej elewacji?",
+    "Jak wygląda gwarancja na okucia i szyby?",
+    "Czy mogę zobaczyć próbkę okleiny przy świetle dziennym?"
+  ],
+  "visitTitle": "Salon w Rzeszowie",
+  "cta": {
+    "label": "Zaplanuj wizytę",
+    "href": "/contact/"
+  }
+}

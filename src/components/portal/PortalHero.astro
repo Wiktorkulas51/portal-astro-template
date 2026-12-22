@@ -1,0 +1,128 @@
+---
+// Hero Portalu: hasło nad dużym kadrem okna. Granatowa rama z dwoma asymetrycznymi
+// podziałami szklenia, przesunięty obrys i cień dziennego światła (DEC-01, DEC-02).
+// Parapet pod ramą jest indeksem produktów: wskazanie produktu podmienia kadr w ramie.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import PortalIcon from './PortalIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { hero, services } = getContent(locale);
+const products = services.items.slice(0, 6);
+---
+
+<section class="p-hero p-hero--a pt-[clamp(1.75rem,3vw,2.75rem)] pb-[clamp(3.5rem,7vw,6rem)]" data-hero>
+  <div class="portal-wrap p-hero__grid grid gap-[clamp(2rem,4vw,3.5rem)]">
+    <div class="p-hero__head grid gap-6 min-[64rem]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] min-[64rem]:items-end min-[64rem]:gap-12">
+      <h1 class="portal-h1 p-hero__title max-w-[15ch] min-[64rem]:max-w-none">{noOrphans(hero.title)}</h1>
+      <div class="p-hero__intro grid content-end gap-6">
+        <p class="portal-lead">{noOrphans(hero.description)}</p>
+        <div class="p-hero__actions flex flex-wrap gap-3">
+          <a class="portal-btn" href={hero.primaryCta.href}>
+            <span>{hero.primaryCta.label}</span>
+            <PortalIcon name="arrow" />
+          </a>
+          {hero.secondaryCta && (
+            <a class="portal-btn portal-btn--ghost" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <div class="p-hero__window relative isolate px-[clamp(0rem,1.5vw,1.25rem)]">
+      <span class="p-hero__outline absolute bottom-20 left-[22%] z-[-1] top-[calc(clamp(0.875rem,2vw,1.5rem)*-1)] right-[calc(clamp(0.25rem,0.5vw,0.5rem)*-1)] rounded-[calc(var(--portal-radius-frame)_+_0.25rem)] border-2 border-solid [border-color:var(--portal-navy)] max-[47.99rem]:bottom-[55%]" aria-hidden="true"></span>
+      <span class="p-hero__shadow absolute bottom-12 left-[12%] right-[-2%] top-[18%] z-[-2] rounded-[1.5rem] bg-(--portal-navy) opacity-[0.14] blur-[2.25rem]" aria-hidden="true"></span>
+      <div class="p-hero__frame relative aspect-[4/5] overflow-hidden rounded-[var(--portal-radius-frame)] border-solid [border-width:var(--portal-frame)] [border-color:var(--portal-navy)] bg-(--portal-navy) min-[64rem]:aspect-[8/3] min-[64rem]:max-h-[max(20rem,calc(100svh_-_32rem))] min-[64rem]:w-full" role="group" aria-label={t('portal.heroFrame')}>
+        <img class="p-hero__pane is-active absolute inset-0 h-full w-full object-cover rounded-[calc(var(--portal-radius-frame)_*_0.4)]" src={hero.image.src} alt={hero.image.alt} loading="eager" fetchpriority="high" decoding="async" data-hero-pane="hero" />
+        {products.map((item, index) => item.image?.src && (
+          <img class="p-hero__pane absolute inset-0 h-full w-full object-cover rounded-[calc(var(--portal-radius-frame)_*_0.4)]" src={item.image.src} alt={item.image.alt} loading="lazy" decoding="async" data-hero-pane={String(index)} />
+        ))}
+        <span class="p-hero__mullion p-hero__mullion--1 absolute bottom-0 top-0 left-[62%] w-[var(--portal-frame)] bg-(--portal-navy) shadow-[6px_0_14px_-6px_rgb(13_34_53/0.45)]" aria-hidden="true"></span>
+        <span class="p-hero__mullion p-hero__mullion--2 absolute bottom-0 top-0 left-[81%] hidden w-[var(--portal-frame)] bg-(--portal-navy) shadow-[6px_0_14px_-6px_rgb(13_34_53/0.45)] min-[64rem]:block" aria-hidden="true"></span>
+      </div>
+      <nav class="p-hero__sill relative mx-[calc(clamp(0rem,1.5vw,1.25rem)*-1)] mb-0 -mt-1 rounded-b-[0.75rem] bg-[var(--portal-surface)] p-1.5 shadow-[0_1px_0_var(--portal-line),0_22px_32px_-26px_rgb(13_34_53/0.55)]" aria-label={t('portal.heroIndex')} data-portal-magic>
+        <ul class="m-0 grid list-none grid-cols-2 p-0 min-[40rem]:grid-cols-3 min-[64rem]:grid-cols-6">
+          {products.map((item, index) => (
+            <li>
+              <a class="relative z-[1] flex min-h-13 items-center justify-between gap-2 px-3.5 py-2 text-[1rem] font-semibold leading-[1.15] text-(--portal-ink) no-underline [font-family:var(--portal-font-body)]" href={item.href} data-magic-item data-hero-target={String(index)}>
+                <span>{item.short ?? item.title}</span>
+                <PortalIcon name="arrow" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <span class="p-hero__magic absolute left-0 top-0 h-0 w-0 rounded-[0.5rem] bg-(--portal-navy) opacity-0" aria-hidden="true" data-magic-line></span>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Kolor i rozmiar tytułu zostają w CSS: .portal-h1 ustawia je regułą bez warstwy,
+     która wygrywa z klasami Tailwinda. */
+  .p-hero__title {
+    color: var(--portal-navy);
+  }
+
+  @media (min-width: 64rem) {
+    /* Hasło w dwóch liniach, opis po prawej, szeroki kadr okna pod spodem.
+       Proporcje dobrane tak, żeby parapet z indeksem był widoczny na pierwszym ekranie. */
+    .p-hero--a .p-hero__title {
+      font-size: clamp(3rem, 0.6rem + 3.9vw, 5.25rem);
+    }
+  }
+
+  /* Cień dziennego światła rzucony przez ramę na ścianę salonu.
+     Transformacja zostaje w CSS, bo kolejność skew i translate jest istotna. */
+  .p-hero__shadow {
+    transform: skewX(-10deg) translateX(2.5rem);
+  }
+
+  .p-hero__pane {
+    opacity: 0;
+    transform: scale(1.03);
+    transition:
+      opacity 600ms var(--portal-ease),
+      transform 900ms var(--portal-ease);
+  }
+
+  .p-hero__pane.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .p-hero__sill a {
+    transition: color 260ms var(--portal-ease);
+  }
+
+  .p-hero__sill a :global(.portal-icon) {
+    width: 1rem;
+    height: 1rem;
+    color: var(--portal-line-strong);
+    transition:
+      transform 320ms var(--portal-ease),
+      color 260ms var(--portal-ease);
+  }
+
+  .p-hero__sill a:hover,
+  .p-hero__sill a.is-current {
+    color: var(--portal-on-navy);
+  }
+
+  .p-hero__sill a:hover :global(.portal-icon),
+  .p-hero__sill a.is-current :global(.portal-icon) {
+    color: var(--portal-on-navy);
+    transform: translateX(0.125rem);
+  }
+
+  .p-hero__magic {
+    transition:
+      transform 420ms var(--portal-ease),
+      width 420ms var(--portal-ease),
+      height 420ms var(--portal-ease),
+      opacity 200ms ease;
+  }
+</style>

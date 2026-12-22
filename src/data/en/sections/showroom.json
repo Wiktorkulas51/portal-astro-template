@@ -1,0 +1,43 @@
+{
+  "title": "Compare materials and opening styles on site",
+  "description": "In our Rzeszów showroom you can see profiles, colours and hardware at full size, which a catalogue cannot show. Choose the opening style that suits your interior while you are there.",
+  "image": {
+    "alt": "Windows and doors on display in our Rzeszów showroom",
+    "placeholder": "Windows and doors on display in our Rzeszów showroom",
+    "src": "/images/demo/showroom.webp"
+  },
+  "detailImage": {
+    "alt": "Adviser measuring a window opening",
+    "placeholder": "Adviser measuring a window opening",
+    "src": "/images/demo/team-measurement.webp"
+  },
+  "compare": [
+    {
+      "label": "Profile",
+      "description": "PVC or aluminium, frame thickness and how the window looks."
+    },
+    {
+      "label": "Colour and foil",
+      "description": "Swatches viewed in daylight, not only on a screen."
+    },
+    {
+      "label": "Handle and hardware",
+      "description": "Check how it operates and finishes in person."
+    },
+    {
+      "label": "Opening style",
+      "description": "We match the swing direction and tilt functions to the room."
+    }
+  ],
+  "questionsTitle": "Ask our adviser",
+  "questions": [
+    "Which profile will work best on my facade?",
+    "What warranty covers the hardware and glazing?",
+    "Can I see a foil swatch in daylight?"
+  ],
+  "visitTitle": "Showroom in Rzeszów",
+  "cta": {
+    "label": "Plan a visit",
+    "href": "/contact/"
+  }
+}

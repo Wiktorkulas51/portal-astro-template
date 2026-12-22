@@ -1,0 +1,22 @@
+{
+  "title": "Windows and doors chosen for your home",
+  "description": "Building a home or replacing your windows? Compare PVC and aluminium windows, doors, garage doors, shutters and insect screens at our Rzeszów showroom. Ask about a free measurement.",
+  "primaryCta": {
+    "label": "Ask about measurement",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "Explore our services",
+    "href": "/services/"
+  },
+  "rating": {
+    "score": "4.9",
+    "label": "Average rating from our customers"
+  },
+  "image": {
+    "alt": "Anthracite window in a home, oak sill and garden view",
+    "placeholder": "Anthracite window in a home, oak sill and garden view",
+    "src": "/images/demo/hero-window.webp"
+  },
+  "imageNote": "Free measurement at your home"
+}

@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "Realizacje",
+    "description": "Zobacz okna, drzwi i usługi wykonane w domach w Rzeszowie i okolicy."
+  },
+  "label": "Realizacje",
+  "heroImage": {
+    "alt": "Ukończony parterowy dom z antracytowymi oknami w wieczornym świetle",
+    "src": "/images/demo/head-work.webp"
+  },
+  "tagline": "Realizacje",
+  "title": "Realizacje",
+  "lead": "Wybrane montaże okien i drzwi oraz wizyty serwisowe w domach w Rzeszowie i okolicy.",
+  "sections": [
+    {
+      "heading": "Okna PCV w nowym domu w Boguchwale",
+      "body": "Czternaście antracytowych okien PCV z pakietem trzyszybowym, Uw 0,8, i dwoje drzwi tarasowych przesuwnych w domu parterowym. Montaż w warstwie ocieplenia na konsolach, przed wykończeniem elewacji, w trzy dni.",
+      "image": {
+        "src": "/images/demo/project-home.webp",
+        "alt": "Okna i drzwi w domu"
+      }
+    },
+    {
+      "heading": "Drzwi wejściowe dopasowane do elewacji",
+      "body": "W domu z lat 90. w Rzeszowie wymieniliśmy drzwi wejściowe na ocieplone, Ud 1,0, z zamkiem wielopunktowym i niskim progiem. Stara ościeżnica została wyjęta, a nowe drzwi osadzone i uszczelnione tego samego dnia.",
+      "image": {
+        "src": "/images/demo/doors-exterior.webp",
+        "alt": "Drzwi zewnętrzne w domu"
+      }
+    },
+    {
+      "heading": "Regulacja okien po montażu",
+      "body": "W mieszkaniu w Rzeszowie skrzydła ocierały i przepuszczały powietrze dwa lata po montażu innej firmy. Nasz serwisant podczas jednej wizyty wyregulował jedenaście skrzydeł, wymienił uszczelki w trzech i nasmarował okucia.",
+      "image": {
+        "src": "/images/demo/service-adjustment.webp",
+        "alt": "Regulacja okna w domu"
+      }
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o pomiar",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,41 @@
+/* Common library patterns extracted from core.css.
+   Everything in @layer components: .ui-* classes lose to Tailwind utilities
+   (kontrolowana kaskada), tak jak w components.css i section-patterns.css. */
+
+@layer components {
+@keyframes ui-marquee-ltr {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
+}
+@keyframes ui-marquee-rtl {
+  0% { transform: translate3d(-100%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+@keyframes ui-spectrum-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.9; }
+}
+
+/* Particle drift: unoszace sie czastki w ciemnych sekcjach (player).
+   Pozycja/rozmiar/opacity/delay ustawiane inline przez komponent. */
+@keyframes ui-particle-drift {
+  0%   { transform: translate(0, 0) scale(1); opacity: var(--ui-particle-opacity, 0.4); }
+  65%  { transform: translate(var(--ui-particle-dx, 15px), var(--ui-particle-dy, -40px)) scale(0.8); opacity: var(--ui-particle-opacity, 0.4); }
+  85%  { opacity: 0.1; }
+  100% { transform: translate(var(--ui-particle-dx2, 30px), var(--ui-particle-dy2, -80px)) scale(0.5); opacity: 0; }
+}
+
+/* Ken Burns: powolny zoom aktywnego slajdu galerii (studio). */
+@keyframes ui-ken-burns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+/* Keyframes for the transformation wall (TransformationsWall). 50% offset
+   width = exactly one copy of the list, gives an infinite seamless loop.*/
+@keyframes ui-wall-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+}

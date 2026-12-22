@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Usługi",
+    "description": "Okna PCV i aluminiowe, drzwi zewnętrzne i wewnętrzne, bramy, rolety, moskitiery, montaż i serwis."
+  },
+  "label": "Usługi",
+  "heroImage": {
+    "alt": "Ekspozycja okien i drzwi w salonie",
+    "src": "/images/demo/showroom.webp"
+  },
+  "tagline": "Usługi",
+  "title": "Wszystko do stolarki w Twoim domu",
+  "lead": "Odwiedź salon w Rzeszowie i porównaj produkty do nowego domu lub wymiany. Możesz umówić bezpłatny pomiar.",
+  "sections": [
+    {
+      "heading": "Okna",
+      "body": "Okna PCV i aluminiowe do nowych domów oraz wymiany istniejącej stolarki."
+    },
+    {
+      "heading": "Drzwi i bramy",
+      "body": "Drzwi zewnętrzne i wewnętrzne oraz bramy garażowe do domu."
+    },
+    {
+      "heading": "Montaż i serwis",
+      "body": "Montaż warstwowy, serwis i regulacja okien oraz drzwi."
+    },
+    {
+      "heading": "Rolety i moskitiery",
+      "body": "Rolety i moskitiery dobierane do okien oraz sposobu montażu."
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o pomiar",
+    "href": "/contact/"
+  }
+}

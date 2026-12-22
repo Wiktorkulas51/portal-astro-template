@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "Completed projects in Rzeszów | Portal Windows and Doors",
+    "description": "Window, door and installation projects completed for homes in and around Rzeszów, with the scope of work and what changed for each homeowner."
+  },
+  "label": "Projects",
+  "heroImage": {
+    "alt": "Finished single-storey home with anthracite windows in the evening light",
+    "src": "/images/demo/head-work.webp"
+  },
+  "tagline": "Projects",
+  "title": "Our projects",
+  "lead": "Selected window and door installations and service visits in homes around Rzeszów.",
+  "sections": [
+    {
+      "heading": "PVC windows in a new home in Boguchwała",
+      "body": "Fourteen anthracite PVC windows with triple glazing, Uw 0.8, and two sliding terrace doors for a single-storey house. Fitted in the insulation layer on brackets before the facade was finished, in three days.",
+      "image": {
+        "src": "/images/demo/project-home.webp",
+        "alt": "White PVC windows in a new family home"
+      }
+    },
+    {
+      "heading": "An entrance door to complement the facade",
+      "body": "In a 1990s house in Rzeszów we replaced the entrance door with an insulated model, Ud 1.0, a multi-point lock and a low threshold. The old frame came out and the new door was in place and sealed the same day.",
+      "image": {
+        "src": "/images/demo/doors-exterior.webp",
+        "alt": "Exterior door on the facade of a family home"
+      }
+    },
+    {
+      "heading": "Window adjustment after installation",
+      "body": "Sashes in a flat in Rzeszów rubbed and let in draughts two years after another company's installation. Our technician adjusted eleven sashes, replaced the seals in three and greased the hardware during one visit.",
+      "image": {
+        "src": "/images/demo/service-adjustment.webp",
+        "alt": "Technician adjusting a window sash"
+      }
+    }
+  ],
+  "cta": {
+    "label": "Ask about measurement",
+    "href": "/contact/"
+  }
+}

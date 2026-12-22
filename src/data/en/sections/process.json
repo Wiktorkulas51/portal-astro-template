@@ -1,0 +1,26 @@
+{
+  "title": "From first conversation to a considered choice",
+  "description": "Discuss your plans, compare suitable products and confirm quote, delivery and installation details.",
+  "steps": [
+    {
+      "title": "Tell us about the home",
+      "description": "Share whether you are building or replacing windows and doors, the location and your approximate timeline.",
+      "duration": "A 15 minute call"
+    },
+    {
+      "title": "Compare a written quote",
+      "description": "Review product specification, installation scope, delivery estimate and warranty conditions before deciding.",
+      "duration": "Within 3 working days of the measurement"
+    },
+    {
+      "title": "Delivery and installation",
+      "description": "The team confirms the schedule. Site preparation and keeping the work area orderly are discussed first; installation can create dust and debris.",
+      "duration": "Delivery in 6 to 8 weeks, fitting in 1 to 2 days"
+    }
+  ],
+  "image": {
+    "src": "/images/demo/head-installation.webp",
+    "alt": "Two installers fitting a new window in a living room protected with sheeting",
+    "placeholder": "Window installation in a protected interior"
+  }
+}

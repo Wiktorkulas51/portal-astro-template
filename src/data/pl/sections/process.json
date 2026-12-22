@@ -1,0 +1,26 @@
+{
+  "title": "Od rozmowy do przemyślanego wyboru",
+  "description": "Omów plany, porównaj produkty i potwierdź wycenę, dostawę oraz szczegóły montażu.",
+  "steps": [
+    {
+      "title": "Pierwszy kontakt",
+      "description": "Powiedz, czy budujesz dom, czy wymieniasz stolarkę, podaj lokalizację i przybliżony termin.",
+      "duration": "Rozmowa na 15 minut"
+    },
+    {
+      "title": "Jasna wycena",
+      "description": "Przed decyzją sprawdź specyfikację, zakres montażu, termin dostawy i warunki gwarancji.",
+      "duration": "Do 3 dni roboczych po pomiarze"
+    },
+    {
+      "title": "Realizacja",
+      "description": "Zespół potwierdza termin. Przygotowanie miejsca i porządek omawiamy wcześniej; montaż może powodować pył i zabrudzenia.",
+      "duration": "Dostawa w 6 do 8 tygodni, montaż 1 do 2 dni"
+    }
+  ],
+  "image": {
+    "src": "/images/demo/head-installation.webp",
+    "alt": "Dwóch monterów osadza nowe okno w salonie zabezpieczonym folią",
+    "placeholder": "Montaż okna w zabezpieczonym wnętrzu"
+  }
+}

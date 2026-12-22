@@ -1,0 +1,36 @@
+{
+  "title": "Co planujesz w swoim domu?",
+  "description": "Inaczej przygotowujemy się do budowy domu, a inaczej do wymiany stolarki. Wybierz swoją sytuację, a pokażemy, o co warto zapytać przed pomiarem.",
+  "items": [
+    {
+      "id": "new-build",
+      "title": "Budujesz nowy dom",
+      "description": "Dobieramy okna i drzwi do projektu oraz etapu budowy, zanim ustalisz wymiary otworów.",
+      "points": ["Projekt i wymiary otworów", "Harmonogram budowy", "Montaż zgodny z etapem prac"],
+      "image": {
+        "alt": "Dom w trakcie budowy z dużymi oknami",
+        "placeholder": "Dom w trakcie budowy z dużymi oknami",
+        "src": "/images/demo/project-home.webp"
+      },
+      "cta": {
+        "label": "Zapytaj o pomiar",
+        "href": "/contact/"
+      }
+    },
+    {
+      "id": "replacement",
+      "title": "Wymieniasz okna lub drzwi",
+      "description": "Otwór już istnieje, więc liczą się dokładne wymiary i ostrożny demontaż starej stolarki.",
+      "points": ["Istniejące wymiary otworów", "Demontaż starej stolarki", "Zabezpieczenie pomieszczeń"],
+      "image": {
+        "alt": "Regulacja okuć okna w domu",
+        "placeholder": "Regulacja okuć okna w domu",
+        "src": "/images/demo/service-adjustment.webp"
+      },
+      "cta": {
+        "label": "Zapytaj o pomiar",
+        "href": "/contact/"
+      }
+    }
+  ]
+}

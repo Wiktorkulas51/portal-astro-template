@@ -1,0 +1,34 @@
+{
+  "title": "Co warto ustalić przed zamówieniem?",
+  "description": "Sześć pytań, które warto zadać przed wyceną. Odpowiedzi pomogą porównać oferty i uniknąć nieporozumień przy montażu.",
+  "items": [
+    {
+      "question": "Jak porównać Uw dla całego okna?",
+      "answer": "Wartość Uw dotyczy konkretnej konfiguracji, czyli ramy razem z pakietem szyb. Poproś o wyliczenie dla całego okna, a nie tylko dla szyby, bo wtedy porównanie ofert ma sens."
+    },
+    {
+      "question": "Czy montaż zostawi pył w domu?",
+      "answer": "Przed pracami zabezpieczamy podłogi i meble, a stare okno wynosimy tak, by zabrudzenia nie trafiały do pozostałych pomieszczeń. Zakres ochrony uzgadniasz przy pomiarze."
+    },
+    {
+      "question": "Ile trwa dostawa i montaż?",
+      "answer": "Termin zależy od wybranego systemu i zakresu zamówienia. Potwierdzamy go na piśmie po pomiarze, razem z datą montażu."
+    },
+    {
+      "question": "Jaka jest gwarancja?",
+      "answer": "Gwarancja obejmuje profile, szyby i okucia, a jej zakres zapisujemy w umowie. Zapytaj o okres i sposób zgłoszenia reklamacji, zanim podpiszesz zamówienie."
+    },
+    {
+      "question": "Na czym polega bezpłatny pomiar?",
+      "answer": "Doradca przyjeżdża na miejsce i sprawdza wymiary otworów oraz warunki montażu. Zakres bezpłatnego pomiaru potwierdzamy przy umawianiu wizyty, żeby nie było niejasności."
+    },
+    {
+      "question": "Czy mogę skorzystać z ulgi termomodernizacyjnej?",
+      "answer": "Zasady ulgi termomodernizacyjnej się zmieniają, dlatego nie podajemy kwot ani warunków kwalifikacji. Aktualne oficjalne zasady sprawdzisz w urzędzie skarbowym lub na oficjalnych stronach administracji podatkowej."
+    }
+  ],
+  "link": {
+    "label": "Zobacz usługi",
+    "href": "/services/"
+  }
+}

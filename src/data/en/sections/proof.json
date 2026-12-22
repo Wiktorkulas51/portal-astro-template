@@ -1,0 +1,23 @@
+{
+  "title": "From product choice to installation",
+  "description": "At Portal Windows and Doors in Rzeszów, choose your joinery, arrange a measurement and plan delivery and installation.",
+  "image": {
+    "alt": "Windows and doors on display in our showroom",
+    "placeholder": "Windows and doors on display in our showroom",
+    "src": "/images/demo/showroom.webp"
+  },
+  "stats": [
+    {
+      "value": "PVC and aluminium",
+      "label": "Windows for your home"
+    },
+    {
+      "value": "On-site measurement",
+      "label": "Before your quote"
+    },
+    {
+      "value": "Installation and service",
+      "label": "From selection to adjustment"
+    }
+  ]
+}

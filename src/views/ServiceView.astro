@@ -1,0 +1,41 @@
+---
+import Layout from '@layouts/Layout.astro';
+import PortalPageHead from '@components/portal/PortalPageHead.astro';
+import PortalServiceBody from '@components/portal/PortalServiceBody.astro';
+import PortalProcess from '@components/portal/PortalProcess.astro';
+import PortalMeasure from '@components/portal/PortalMeasure.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+
+// Każda usługa ma własną stronę w treści, a wszystkie korzystają z jednego układu.
+const serviceViews = {
+  'service-one': 'servicesServiceOnePage',
+  'service-two': 'servicesServiceTwoPage',
+  'service-three': 'servicesServiceThreePage',
+} as const;
+
+interface Props {
+  service: keyof typeof serviceViews;
+}
+
+const locale = getLocale(Astro);
+const content = getContent(locale);
+const { servicesPage } = content;
+const page = content[serviceViews[Astro.props.service]];
+const here = routePath(Astro.props.service, locale);
+---
+
+<Layout title={page.seo.title} description={page.seo.description}>
+  <PortalPageHead
+    title={page.title}
+    label={page.label}
+    parent={{ label: servicesPage.label, href: routePath('services', locale) }}
+    lead={page.lead}
+    cta={page.cta}
+    image={page.heroImage}
+  />
+  <PortalServiceBody here={here} sections={page.sections} />
+  <PortalProcess showImage={false} />
+  <PortalMeasure />
+</Layout>

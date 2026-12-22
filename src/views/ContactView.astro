@@ -1,0 +1,166 @@
+---
+import Layout from '@layouts/Layout.astro';
+import PortalPageHead from '@components/portal/PortalPageHead.astro';
+import PortalIcon from '@components/portal/PortalIcon.astro';
+import ContactForm from '@components/ui/molecules/ContactForm.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { contactPage, company } = getContent(locale);
+const card = contactPage.contactCard;
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${company.address}, ${company.zipCode} ${company.city}`)}`;
+---
+
+<Layout title={contactPage.seo.title} description={contactPage.seo.description}>
+  <PortalPageHead
+    title={contactPage.title}
+    label={contactPage.label}
+    lead={contactPage.lead}
+    image={contactPage.heroImage}
+  />
+
+  <section class="portal-section p-contact">
+    <div class="portal-wrap p-contact__grid">
+      <ContactForm />
+
+      <aside class="p-contact__salon portal-on-navy">
+        <p class="p-contact__title">{card?.title}</p>
+        <dl>
+          <div>
+            <dt>{card?.address}</dt>
+            <dd>{company.address}<br />{company.zipCode} {company.city}</dd>
+          </div>
+          <div>
+            <dt>{card?.hours}</dt>
+            <dd>{company.hours}</dd>
+          </div>
+          <div>
+            <dt>{card?.phone}</dt>
+            <dd><a href={phoneHref}>{company.phone}</a></dd>
+          </div>
+          <div>
+            <dt>{card?.email}</dt>
+            <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
+          </div>
+        </dl>
+        <div class="p-contact__actions">
+          <a class="portal-btn portal-btn--light" href={phoneHref}><PortalIcon name="phone" /><span>{t('contact.callUs')}</span></a>
+          <a class="portal-link" href={mapHref} target="_blank" rel="noopener">{t('portal.directions')}<PortalIcon name="arrow" /></a>
+        </div>
+      </aside>
+
+      <div class="p-contact__notes">
+        {contactPage.sections.map((section) => (
+          <article>
+            <h2 class="portal-h3">{noOrphans(section.heading)}</h2>
+            <p>{noOrphans(section.body)}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .p-contact {
+    padding-top: 0;
+  }
+
+  .p-contact__grid {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .p-contact__salon {
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--portal-radius-frame);
+    background: var(--portal-navy);
+    color: var(--portal-on-navy);
+  }
+
+  .p-contact__title {
+    margin: 0;
+    font: 700 1.5rem/1.2 var(--portal-font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .p-contact__salon dl {
+    display: grid;
+    gap: 1.125rem;
+    margin: 0;
+  }
+
+  .p-contact__salon dt {
+    font-size: 0.9375rem;
+    color: var(--portal-on-navy-muted);
+  }
+
+  .p-contact__salon dd {
+    margin: 0.125rem 0 0;
+    font-size: 1.0625rem;
+    overflow-wrap: anywhere;
+  }
+
+  .p-contact__salon dd a {
+    color: var(--portal-on-navy);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .p-contact__salon dd a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .p-contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .p-contact__notes {
+    display: grid;
+    gap: 1.5rem;
+    border-top: 3px solid var(--portal-navy);
+    padding-top: 1.5rem;
+  }
+
+  .p-contact__notes article {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .p-contact__notes .portal-h3 {
+    color: var(--portal-navy);
+  }
+
+  .p-contact__notes p {
+    margin: 0;
+    color: var(--portal-muted);
+  }
+
+  @media (min-width: 64rem) {
+    .p-contact__grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 3rem;
+    }
+    .p-contact__salon {
+      position: sticky;
+      top: 2rem;
+    }
+    .p-contact__notes {
+      grid-column: 1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+</style>

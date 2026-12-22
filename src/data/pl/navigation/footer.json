@@ -1,0 +1,97 @@
+{
+  "about": "Doradzamy w wyborze okien, drzwi i rozwiązań do domu. Zapraszamy do salonu w Rzeszowie.",
+  "contactTitle": "Kontakt",
+  "copyrightText": "Wszelkie prawa zastrzeżone.",
+  "attribution": {
+    "label": "Stworzone przez WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Stworzone przez",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Szybkie linki i dokumenty",
+    "legalDocs": "Dokumenty prawne"
+  },
+  "columns": [
+    {
+      "title": "Usługi",
+      "links": [
+        {
+          "label": "Okna",
+          "href": "/services/windows/"
+        },
+        {
+          "label": "Drzwi i bramy",
+          "href": "/services/doors-and-garage-doors/"
+        },
+        {
+          "label": "Montaż i serwis",
+          "href": "/services/installation-and-service/"
+        }
+      ]
+    },
+    {
+      "title": "Firma",
+      "links": [
+        {
+          "label": "O nas",
+          "href": "/about/"
+        },
+        {
+          "label": "Realizacje",
+          "href": "/projects/"
+        },
+        {
+          "label": "Kontakt",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Prawne",
+      "links": [
+        {
+          "label": "Polityka prywatności",
+          "href": "/privacy-policy/"
+        },
+        {
+          "label": "Regulamin",
+          "href": "/terms/"
+        },
+        {
+          "label": "Polityka cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "legal": [
+    {
+      "label": "Polityka prywatności",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Regulamin",
+      "href": "/terms/"
+    },
+    {
+      "label": "Polityka cookies",
+      "href": "/cookies/"
+    }
+  ],
+  "newsletter": {
+    "title": "Kontakt",
+    "description": "Zadzwoń lub napisz e-mail. Nie prowadzimy newslettera.",
+    "placeholder": "kontakt@portaloknarzeszow.pl",
+    "consent": "Wiadomości nie są zapisywane przez formularz."
+  },
+  "promo": {
+    "tagline": "Okna, drzwi i montaż",
+    "title": "Budujesz lub remontujesz dom?",
+    "description": "Umów bezpłatny pomiar i porozmawiajmy o doborze stolarki.",
+    "ctaLabel": "Zapytaj o pomiar",
+    "ctaHref": "/contact/",
+    "imageSrc": "/images/demo/garage-door.webp",
+    "imageAlt": "Brama garażowa przy domu"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "seo": {
+    "title": "Doors and garage doors in Rzeszów | Portal Windows and Doors",
+    "description": "Exterior and interior doors, garage doors, shutters and insect screens in Rzeszów. We check the opening and hardware before you place the order."
+  },
+  "label": "Doors and garage doors",
+  "heroImage": {
+    "alt": "Navy entrance door with a side light and an oak interior door in a hallway",
+    "src": "/images/demo/head-doors.webp"
+  },
+  "tagline": "Services, doors and garage doors",
+  "title": "Doors and garage doors for a well-planned home",
+  "lead": "Choose exterior or interior doors, a garage door, shutters or insect screens. Share your plans or measurements and we will help match the products to your home.",
+  "sections": [
+    {
+      "heading": "Exterior doors",
+      "body": "Entrance doors are chosen for the opening, threshold and facade. Look for a thermal value Ud of 1.3 or lower, required for new homes, a multi-point lock and RC2 burglar resistance. A low threshold of around 20 mm makes the entrance easier with a pram or a wheelchair."
+    },
+    {
+      "heading": "Interior doors",
+      "body": "Standard leaf widths are 60, 70, 80 and 90 cm. Bathroom and kitchen doors need ventilation, a gap or sleeves in the leaf, so air can reach the extract vent. We check the swing direction against light switches and furniture before ordering frames."
+    },
+    {
+      "heading": "Garage doors",
+      "body": "Sectional doors are the most common choice for a home garage. A standard track needs about 20 cm of headroom above the opening and some side clearance; for low ceilings there are low-headroom tracks. An electric drive with a remote and a wicket door can be added."
+    },
+    {
+      "heading": "Shutters and insect screens",
+      "body": "Roller shutters can be built into the lintel in a new home or mounted on the facade during a replacement. Insect screens come as frame, hinged or roller versions, matched to how the window opens."
+    },
+    {
+      "heading": "Delivery, installation and warranty",
+      "body": "Doors usually arrive within four to six weeks, garage doors within three to five. The order sets out the specification, fitting scope and the warranty for the selected make, next to two years of statutory liability."
+    }
+  ],
+  "cta": {
+    "label": "Ask about measurement",
+    "href": "/contact/"
+  }
+}

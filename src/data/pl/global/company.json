@@ -1,0 +1,21 @@
+{
+  "fullName": "Portal Okna i Drzwi",
+  "name": "Portal Okna i Drzwi",
+  "branding": {
+    "icon": "leaf",
+    "font": "Manrope",
+    "tagline": "Okna, drzwi i montaż dla domu w Rzeszowie.",
+    "logoImage": "/logo.svg",
+    "favicon": "/favicon.ico",
+    "logoSuffix": "Logo"
+  },
+  "tagline": "Okna, drzwi i montaż dla domu w Rzeszowie.",
+  "email": "kontakt@portaloknarzeszow.pl",
+  "phone": "+48 17 000 42 10",
+  "address": "ul. Stolarska 12",
+  "zipCode": "35-105",
+  "city": "Rzeszów",
+  "hours": "Poniedziałek do piątku 9:00 do 17:00, sobota 9:00 do 13:00.",
+  "socials": {},
+  "nip": "8130004218"
+}

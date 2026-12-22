@@ -1,0 +1,36 @@
+{
+  "title": "What are you planning for your home?",
+  "description": "A new house and a window or door replacement call for different preparation. Choose your situation and we will show what to ask before the measurement.",
+  "items": [
+    {
+      "id": "new-build",
+      "title": "Building a new home",
+      "description": "We match windows and doors to the design and construction stage before the openings are fixed.",
+      "points": ["Design and opening sizes", "Construction schedule", "Installation matched to the stage"],
+      "image": {
+        "alt": "New home under construction with large windows",
+        "placeholder": "New home under construction with large windows",
+        "src": "/images/demo/project-home.webp"
+      },
+      "cta": {
+        "label": "Ask about measurement",
+        "href": "/contact/"
+      }
+    },
+    {
+      "id": "replacement",
+      "title": "Replacing windows or doors",
+      "description": "The opening already exists, so exact dimensions and careful removal of the old joinery matter most.",
+      "points": ["Existing opening dimensions", "Removal of old joinery", "Protection of rooms during works"],
+      "image": {
+        "alt": "Window hardware adjustment in a home",
+        "placeholder": "Window hardware adjustment in a home",
+        "src": "/images/demo/service-adjustment.webp"
+      },
+      "cta": {
+        "label": "Ask about measurement",
+        "href": "/contact/"
+      }
+    }
+  ]
+}

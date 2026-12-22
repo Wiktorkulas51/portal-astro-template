@@ -1,0 +1,12 @@
+{
+  "seo": {
+    "title": "Cookie policy and your browser storage | Portal Windows and Doors",
+    "description": "Which cookies and browser storage the {{COMPANY_NAME}} website uses, what the cookie banner remembers, and how to change your choice at any time."
+  },
+  "label": "Cookies",
+  "tagline": "Legal",
+  "title": "Cookie Policy",
+  "lead": "Explains which cookies and browser storage the website uses, what the cookie banner remembers, and how to change your choice.",
+  "lastUpdated": "24 October 2026",
+  "body": "The {{COMPANY_NAME}} website does not use analytics or marketing cookies. It saves your choice in the cookie banner in your browser's storage. This document describes what is stored and how to manage it.\n\n## 1. What are cookies?\n\nCookies are small text files saved on your device by your web browser. They allow a website to recognise your device and remember selected settings. Browser storage (localStorage), where we save your banner choice, plays a similar role.\n\n## 2. Storage necessary for the banner to work\n\nThe cookie banner stores your choice in browser storage on your device, so it does not ask for it on every visit. This record does not contain data that identifies you and is not sent to the server with page requests. Without it the site would work correctly, but the banner would appear on every visit.\n\n## 3. Analytics and marketing\n\nThe website does not load analytics or marketing tools, so we do not set analytics or marketing cookies. The hosting provider may keep standard server logs, as described in the privacy policy.\n\n## 4. Your choice and how to change it\n\nYou can change or withdraw your choice at any time by clearing the website data in your browser settings. The banner will then appear again.\n\n## 5. Managing cookies in your browser\n\nMost browsers accept cookies by default. You can change these settings by blocking cookies or by enabling a notification each time a cookie is set. Restricting cookies may affect how some features of the website work.\n\n## 6. Retention period\n\nCookies can be session cookies, which are deleted when you close the browser, or persistent cookies, which are kept for a set period or until you delete them manually. The choice stored in browser storage remains on your device until you delete it.\n\n## 7. Contact\n\nFor questions about cookies, write to {{COMPANY_EMAIL}}."
+}

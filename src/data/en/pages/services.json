@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Windows, doors and installation | Portal Windows and Doors",
+    "description": "PVC and aluminium windows, exterior and interior doors, garage doors, shutters, insect screens, installation and service in Rzeszów, with a free measurement."
+  },
+  "label": "Services",
+  "heroImage": {
+    "alt": "Windows and doors on display in our showroom",
+    "src": "/images/demo/showroom.webp"
+  },
+  "tagline": "Services",
+  "title": "Everything for your home’s windows and doors",
+  "lead": "Visit our Rzeszów showroom and compare products for your new home or replacement project. You can arrange a free measurement.",
+  "sections": [
+    {
+      "heading": "Windows",
+      "body": "PVC and aluminium windows for new homes and replacement projects."
+    },
+    {
+      "heading": "Doors and garage doors",
+      "body": "Exterior and interior doors and garage doors for the home."
+    },
+    {
+      "heading": "Installation and service",
+      "body": "Layered installation, service and adjustment for windows and doors."
+    },
+    {
+      "heading": "Shutters and insect screens",
+      "body": "Shutters and insect screens selected to fit your windows and installation."
+    }
+  ],
+  "cta": {
+    "label": "Ask about measurement",
+    "href": "/contact/"
+  }
+}

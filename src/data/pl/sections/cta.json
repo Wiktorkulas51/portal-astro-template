@@ -1,0 +1,8 @@
+{
+  "title": "Zapytaj o pomiar",
+  "description": "Umów bezpłatny pomiar i porozmawiajmy o oknach, drzwiach oraz montażu.",
+  "cta": {
+    "label": "Zapytaj o pomiar",
+    "href": "/contact/"
+  }
+}
