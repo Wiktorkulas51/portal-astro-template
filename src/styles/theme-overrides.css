@@ -15,7 +15,7 @@
   }
 }
 
-[data-theme="marek-jodlowski"] header[data-site-header].is-scrolled {
+[data-theme="text-swap"] header[data-site-header].is-scrolled {
   background-color: color-mix(in oklab, var(--ui-bg-page, white) 96%, transparent) !important;
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-outline, rgba(0,0,0,0.06)) !important;
